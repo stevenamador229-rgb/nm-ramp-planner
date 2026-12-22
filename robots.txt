@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Live on GitHub Pages.
+Sitemap: https://stevenamador229-rgb.github.io/nm-ramp-planner/sitemap.xml

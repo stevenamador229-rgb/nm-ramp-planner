@@ -1,0 +1,1358 @@
+<!DOCTYPE html>
+<html lang="en" class="text-normal">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NM Ramp &amp; Home Access Planner | Wheelchair Ramp Calculator for Rio Rancho &amp; Las Cruces, NM</title>
+<meta name="description" content="Free New Mexico wheelchair ramp planner for Rio Rancho and Las Cruces: ADA 1:12 slope, landing and footprint calculator with a live blueprint, honest wood vs. aluminum vs. concrete cost ranges, free and VA funding finder, and a printable Zillow homebuyer access checklist.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0F766E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="NM Ramp &amp; Home Access Planner — Rio Rancho &amp; Las Cruces">
+<meta property="og:description" content="Plan a safe home wheelchair ramp in New Mexico: slope, landings, footprint, material cost ranges, free and veteran funding programs, and a printable project spec sheet.">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="NM Ramp &amp; Home Access Planner">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://stevenamador229-rgb.github.io/nm-ramp-planner/">
+<meta property="og:url" content="https://stevenamador229-rgb.github.io/nm-ramp-planner/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F766E'/%3E%3Cpath d='M8 50 L44 22 H56 V50 Z' fill='%23FAF8F4'/%3E%3Ccircle cx='40' cy='14' r='6' fill='%23C25934'/%3E%3C/svg%3E">
+<style>
+:root{
+  --paper:#FAF8F4; --card:#FFFFFF; --ink:#162436; --muted:#3E4C5E;
+  --teal:#0F766E; --teal-dark:#0B5751; --teal-soft:#E3F1EF;
+  --terra:#C25934; --terra-dark:#9A4326; --terra-soft:#FBEDE7;
+  --sage:#2E7D32; --sage-soft:#E8F3E9;
+  --line:#D9D2C5; --line-strong:#B9AF9E; --gold:#F4E3B2;
+  --shadow:0 1px 2px rgba(22,36,54,.06), 0 6px 20px rgba(22,36,54,.06);
+  --radius:16px;
+  --scale:1;
+}
+html.text-large{ --scale:1.18; }
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto} *{transition:none!important;animation:none!important}}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:calc(18px * var(--scale)); line-height:1.6;
+  -webkit-text-size-adjust:100%;
+}
+img,svg{max-width:100%}
+a{color:var(--teal-dark); text-decoration-thickness:2px; text-underline-offset:3px}
+a:hover{color:var(--terra-dark)}
+:focus-visible{outline:3px solid var(--terra); outline-offset:3px; border-radius:6px}
+.skip{position:absolute; left:-9999px; top:0; background:var(--ink); color:#fff; padding:12px 18px; z-index:100; border-radius:0 0 10px 0}
+.skip:focus{left:0}
+.wrap{width:min(1180px, 100% - 32px); margin-inline:auto}
+h1,h2,h3,h4{line-height:1.2; margin:0 0 .5em; letter-spacing:-.01em}
+h1{font-size:calc(2.35rem * var(--scale))}
+h2{font-size:calc(1.85rem * var(--scale))}
+h3{font-size:calc(1.3rem * var(--scale))}
+h4{font-size:calc(1.08rem * var(--scale))}
+p{margin:0 0 1em}
+.lead{font-size:calc(1.15rem * var(--scale)); color:var(--muted)}
+.small{font-size:calc(.9rem * var(--scale))}
+.muted{color:var(--muted)}
+
+/* Header */
+.preview-bar{background:#FFF6DD; border-bottom:1px solid #E6D29A; color:#4A3A0A; font-size:calc(.92rem * var(--scale)); padding:8px 0}
+.preview-bar strong{color:#3A2C05}
+header.site{background:var(--card); border-bottom:1px solid var(--line); position:sticky; top:0; z-index:50}
+.hdr{display:flex; align-items:center; gap:16px; padding:10px 0; flex-wrap:wrap}
+.brand{display:flex; align-items:center; gap:12px; text-decoration:none; color:var(--ink); min-height:48px}
+.brand svg{width:44px; height:44px; flex:none}
+.brand b{display:block; font-size:calc(1.1rem * var(--scale)); line-height:1.15}
+.brand span{display:block; font-size:calc(.82rem * var(--scale)); color:var(--muted)}
+nav.main{margin-left:auto}
+nav.main ul{list-style:none; display:flex; gap:4px; margin:0; padding:0; flex-wrap:wrap}
+nav.main a{display:inline-flex; align-items:center; min-height:44px; padding:6px 12px; border-radius:10px; text-decoration:none; color:var(--ink); font-weight:600; font-size:calc(.95rem * var(--scale))}
+nav.main a:hover{background:var(--teal-soft); color:var(--teal-dark)}
+.textsize{display:inline-flex; border:2px solid var(--line-strong); border-radius:12px; overflow:hidden; background:var(--card)}
+.textsize button{border:0; background:transparent; color:var(--ink); min-height:44px; padding:6px 12px; font:inherit; font-weight:600; cursor:pointer; font-size:calc(.9rem * var(--scale))}
+.textsize button[aria-pressed="true"]{background:var(--teal); color:#fff}
+
+/* Hero */
+.hero{padding:40px 0 24px; background:linear-gradient(180deg,#F3EEE4 0%, var(--paper) 100%); border-bottom:1px solid var(--line)}
+.hero-grid{display:grid; grid-template-columns:1.25fr .75fr; gap:32px; align-items:center}
+.eyebrow{display:inline-block; background:var(--teal-soft); color:var(--teal-dark); font-weight:700; padding:4px 12px; border-radius:999px; font-size:calc(.85rem * var(--scale)); margin-bottom:14px; letter-spacing:.02em}
+.hero-art{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:12px}
+.trust{display:flex; flex-wrap:wrap; gap:10px; margin:18px 0 0; padding:0; list-style:none}
+.trust li{background:var(--card); border:1px solid var(--line); border-radius:999px; padding:6px 14px; font-weight:600; font-size:calc(.92rem * var(--scale))}
+.trust li::before{content:"✓ "; color:var(--sage); font-weight:800}
+.cta-row{display:flex; flex-wrap:wrap; gap:12px; margin-top:20px}
+
+/* Buttons */
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:48px; padding:10px 20px; border-radius:12px; font:inherit; font-weight:700; cursor:pointer; border:2px solid transparent; text-decoration:none; line-height:1.2; text-align:center}
+.btn-primary{background:var(--teal); color:#fff}
+.btn-primary:hover{background:var(--teal-dark); color:#fff}
+.btn-accent{background:var(--terra-dark); color:#fff}
+.btn-accent:hover{background:#7E351D; color:#fff}
+.btn-outline{background:var(--card); color:var(--teal-dark); border-color:var(--teal)}
+.btn-outline:hover{background:var(--teal-soft)}
+.btn-sm{min-height:44px; padding:8px 14px; font-size:calc(.95rem * var(--scale))}
+
+/* Sections & cards */
+section.block{padding:48px 0; border-bottom:1px solid var(--line)}
+section[id]{scroll-margin-top:120px}
+.section-head{max-width:820px; margin-bottom:24px}
+.section-head .eyebrow{margin-bottom:10px}
+.card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:24px}
+.grid-2{display:grid; grid-template-columns:1fr 1fr; gap:24px}
+.grid-3{display:grid; grid-template-columns:repeat(3,1fr); gap:20px}
+.grid-4{display:grid; grid-template-columns:repeat(4,1fr); gap:18px}
+
+/* Forms */
+fieldset{border:0; padding:0; margin:0 0 22px}
+legend{font-weight:800; font-size:calc(1.05rem * var(--scale)); margin-bottom:8px; padding:0}
+label{font-weight:600}
+.hint{display:block; font-weight:400; color:var(--muted); font-size:calc(.9rem * var(--scale)); margin-top:2px}
+input[type=number], input[type=text], input[type=email], input[type=tel], select, textarea{
+  font:inherit; color:var(--ink); background:#fff; border:2px solid var(--line-strong); border-radius:10px; min-height:48px; padding:8px 12px; width:100%;
+}
+textarea{min-height:96px; resize:vertical}
+input[type=range]{width:100%; height:44px; accent-color:var(--teal); cursor:pointer}
+.rise-row{display:flex; gap:14px; align-items:center}
+.rise-row .num{width:130px; flex:none; display:flex; align-items:center; gap:6px}
+.rise-row input[type=number]{font-weight:800; font-size:calc(1.2rem * var(--scale)); text-align:center}
+.chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:10px}
+.chip{min-height:44px; padding:6px 14px; border-radius:999px; border:2px solid var(--line-strong); background:#fff; font:inherit; font-weight:600; cursor:pointer; color:var(--ink); font-size:calc(.92rem * var(--scale))}
+.chip:hover{border-color:var(--teal)}
+.chip[aria-pressed="true"]{background:var(--teal); border-color:var(--teal); color:#fff}
+.choices{display:grid; gap:10px}
+.choice{display:flex; gap:12px; align-items:flex-start; border:2px solid var(--line); border-radius:12px; padding:12px 14px; cursor:pointer; background:#fff; min-height:48px}
+.choice:hover{border-color:var(--teal)}
+.choice:has(input:checked){border-color:var(--teal); background:var(--teal-soft)}
+.choice input{width:24px; height:24px; margin:3px 0 0; accent-color:var(--teal); flex:none}
+.choice b{display:block}
+.choice span.d{display:block; font-weight:400; color:var(--muted); font-size:calc(.92rem * var(--scale))}
+.seg{display:flex; flex-wrap:wrap; gap:8px}
+.seg label{flex:1 1 140px; display:flex; align-items:center; justify-content:center; gap:8px; min-height:48px; border:2px solid var(--line-strong); border-radius:12px; padding:6px 10px; cursor:pointer; background:#fff; text-align:center}
+.seg label:has(input:checked){background:var(--teal); border-color:var(--teal); color:#fff}
+.seg input{position:absolute; opacity:0; width:1px; height:1px}
+.seg label:has(input:focus-visible){outline:3px solid var(--terra); outline-offset:3px}
+
+/* Results */
+.results{display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin:0 0 16px}
+.result{background:var(--paper); border:1px solid var(--line); border-radius:12px; padding:12px 14px}
+.result dt{font-size:calc(.88rem * var(--scale)); color:var(--muted); font-weight:600}
+.result dd{margin:2px 0 0; font-size:calc(1.35rem * var(--scale)); font-weight:800; line-height:1.25}
+.result dd small{font-size:calc(.85rem * var(--scale)); font-weight:600; color:var(--muted); display:block}
+.result.wide{grid-column:1 / -1}
+.flag{border-radius:12px; padding:12px 14px; margin:10px 0; border-left:6px solid var(--line-strong); background:var(--paper)}
+.flag strong{display:block}
+.flag.warn{border-color:var(--terra); background:var(--terra-soft)}
+.flag.ok{border-color:var(--sage); background:var(--sage-soft)}
+.flag.info{border-color:var(--teal); background:var(--teal-soft)}
+.diagram-box{background:#fff; border:2px solid var(--line); border-radius:14px; padding:10px}
+.diagram-box svg{display:block; width:100%; height:auto}
+.legend{display:flex; flex-wrap:wrap; gap:8px 16px; margin:10px 0 0; padding:0; list-style:none; font-size:calc(.88rem * var(--scale))}
+.legend li{display:flex; align-items:center; gap:6px}
+.swatch{width:18px; height:18px; border-radius:4px; border:1.5px solid #6B6253; display:inline-block}
+
+/* Cost */
+.mat{display:flex; flex-direction:column; gap:10px; position:relative}
+.mat h3{margin:0}
+.price{font-size:calc(1.55rem * var(--scale)); font-weight:800; color:var(--teal-dark); line-height:1.2}
+.mat ul{margin:0; padding-left:1.2em}
+.mat li{margin:.25em 0}
+.mat .pros li::marker{color:var(--sage)}
+.mat .cons li::marker{color:var(--terra)}
+.tag{display:inline-block; align-self:flex-start; font-size:calc(.8rem * var(--scale)); font-weight:800; padding:3px 10px; border-radius:999px; background:var(--teal-soft); color:var(--teal-dark)}
+.mat.selected{outline:3px solid var(--teal); outline-offset:2px}
+.bench{background:var(--paper); border:1px dashed var(--line-strong); border-radius:12px; padding:14px 16px; margin-top:18px}
+
+/* Funding */
+.program{border:2px solid var(--line); border-radius:14px; padding:18px; background:#fff; display:flex; flex-direction:column; gap:8px; transition:border-color .15s}
+.program h3{margin:0; font-size:calc(1.15rem * var(--scale))}
+.program p{margin:0}
+.program .links{display:flex; flex-wrap:wrap; gap:8px 16px; margin-top:auto; padding-top:6px}
+.program.call-first{border-color:var(--sage); background:linear-gradient(0deg,#fff,#F4FAF4)}
+.program.maybe{border-color:#C9A227; background:#FFFDF5}
+.program.dim{opacity:.72}
+.badge{display:inline-block; align-self:flex-start; font-weight:800; font-size:calc(.8rem * var(--scale)); padding:3px 10px; border-radius:999px; background:#EEF0F3; color:var(--ink)}
+.badge.first{background:var(--sage); color:#fff}
+.badge.maybe{background:#C9A227; color:#1F1A05}
+.badge.no{background:#EEF0F3; color:var(--muted)}
+#fundSummary{margin-top:16px}
+
+/* Checklist */
+.check-item{display:flex; gap:12px; align-items:flex-start; padding:12px 4px; border-bottom:1px solid var(--line)}
+.check-item:last-child{border-bottom:0}
+.check-item input{width:26px; height:26px; margin-top:2px; accent-color:var(--teal); flex:none}
+.check-item label{font-weight:600; cursor:pointer}
+.check-item label span{display:block; font-weight:400; color:var(--muted); font-size:calc(.92rem * var(--scale))}
+.check-item.concern label::after{content:""}
+.score{display:flex; gap:18px; align-items:center; flex-wrap:wrap; background:var(--teal-soft); border-radius:12px; padding:14px 16px; margin-bottom:14px}
+.score .big{font-size:calc(1.8rem * var(--scale)); font-weight:800; color:var(--teal-dark)}
+.progress{flex:1 1 200px; height:14px; background:#fff; border-radius:999px; overflow:hidden; border:1px solid var(--line)}
+.progress > div{height:100%; background:var(--teal); width:0%}
+.group-title{margin:18px 0 4px; color:var(--teal-dark)}
+
+/* Spec & form */
+.spec{white-space:pre-wrap; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:calc(.92rem * var(--scale)); background:var(--paper); border:1px solid var(--line); border-radius:12px; padding:16px; line-height:1.5; overflow-wrap:anywhere}
+.form-grid{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+.form-grid .full{grid-column:1 / -1}
+.field label{display:block; margin-bottom:4px}
+.field label.choice{display:flex; margin-bottom:0}
+.err{color:#9B1C1C; font-weight:600; font-size:calc(.9rem * var(--scale)); display:block; margin-top:4px}
+input[aria-invalid="true"], select[aria-invalid="true"], textarea[aria-invalid="true"]{border-color:#9B1C1C}
+.partner-slot{border:2px dashed var(--terra); border-radius:12px; padding:12px 14px; background:var(--terra-soft); margin-bottom:16px}
+.status{margin-top:12px; font-weight:600}
+.status:empty{display:none}
+
+/* Gear */
+.gear{display:flex; flex-direction:column; gap:8px}
+.gear .icon{width:64px; height:64px}
+.gear h3{margin:0; font-size:calc(1.1rem * var(--scale))}
+.gear p{margin:0}
+.soon{display:inline-block; align-self:flex-start; background:#EEF0F3; color:var(--muted); border-radius:999px; padding:6px 12px; font-weight:700; font-size:calc(.88rem * var(--scale)); margin-top:auto}
+
+/* FAQ */
+details.faq{background:#fff; border:1px solid var(--line); border-radius:12px; padding:4px 18px; margin-bottom:10px}
+details.faq summary{cursor:pointer; font-weight:700; min-height:48px; display:flex; align-items:center; padding:8px 0}
+details.faq p{margin:4px 0 14px}
+
+footer.site{background:var(--ink); color:#F1EEE8; padding:36px 0}
+footer.site a{color:#BFE3DF}
+footer.site h2{font-size:calc(1.15rem * var(--scale))}
+.foot-grid{display:grid; grid-template-columns:1.3fr 1fr; gap:24px}
+footer ul{margin:0; padding-left:1.1em}
+footer li{margin:.3em 0}
+
+.print-only{display:none}
+.sr-only{position:absolute!important; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0}
+
+@media (min-width:961px){ header.site .hdr{flex-wrap:nowrap} nav.main ul{flex-wrap:nowrap} nav.main a{padding:6px 9px; white-space:nowrap} .brand b{white-space:nowrap} }
+@media (max-width:960px){
+  .hero-grid, .grid-2{grid-template-columns:1fr}
+  .grid-3, .grid-4{grid-template-columns:1fr 1fr}
+  nav.main{order:3; width:100%; margin-left:0}
+  .foot-grid{grid-template-columns:1fr}
+}
+@media (max-width:600px){
+  body{font-size:calc(17px * var(--scale))}
+  h1{font-size:calc(1.85rem * var(--scale))}
+  h2{font-size:calc(1.5rem * var(--scale))}
+  .grid-3, .grid-4, .results, .form-grid{grid-template-columns:1fr}
+  .wrap{width:min(1180px, 100% - 24px)}
+  .card{padding:18px}
+  section.block{padding:36px 0}
+  .textsize{margin-left:auto}
+}
+
+/* ---------- PRINT: ink-friendly 1–2 page project spec + tour scorecard ---------- */
+@media print{
+  @page{size:letter; margin:0.5in}
+  body{background:#fff; color:#000; font-size:10.5pt; line-height:1.35}
+  .preview-bar, header.site, .hero, .no-print, nav, .cta-row, footer.site .noprint, #gear, #gumroad, #faq, .shop-note{display:none!important}
+  .print-only{display:block!important}
+  section.block{padding:6px 0; border:0}
+  .card{box-shadow:none; border:1px solid #999; padding:8px 10px; border-radius:6px}
+  .wrap{width:100%}
+  h2{font-size:14pt; margin-bottom:4px}
+  h3{font-size:11.5pt}
+  .section-head{margin-bottom:6px}
+  .section-head p, .lead{font-size:9.5pt}
+  a{color:#000; text-decoration:none}
+  /* URLs are not appended in print: long links crowded the handout; link text stays readable */
+  .grid-2, .grid-3{grid-template-columns:1fr 1fr; gap:8px}
+  .results{gap:6px}
+  .result{padding:4px 8px; background:#fff}
+  .result dd{font-size:12pt}
+  #calculator .inputs-col, .calc-controls{display:none!important}
+  #calculator .grid-2{grid-template-columns:1fr}
+  .diagram-box svg{max-height:3.1in}
+  .flag{padding:4px 8px; margin:4px 0; background:#fff!important; border-left-width:3px}
+  #funding .finder-form{display:none!important}
+  #funding .grid-2{grid-template-columns:1fr}
+  .program{padding:6px 8px; border-width:1px; break-inside:avoid; opacity:1!important}
+  .program.dim{display:none}
+  .check-item{padding:3px 0}
+  .check-item label span{display:none!important}
+  #zillow .no-print-actions{display:none!important}
+  .spec{font-size:9pt; background:#fff}
+  #quote .quote-form-col{display:none!important}
+  #quote .grid-2{grid-template-columns:1fr}
+  .mat .btn{display:none}
+  .price{font-size:12pt; color:#000}
+  .print-head{border-bottom:2px solid #000; padding-bottom:6px; margin-bottom:8px}
+  .print-head h1{font-size:17pt; margin:0}
+  /* compact handout: aim for 2 pages */
+  html, body{font-size:9pt; line-height:1.25}
+  .print-head{margin-bottom:4px; padding-bottom:3px}
+  .print-head h1{font-size:15pt}
+  #calculator .section-head, #costs .section-head p, #funding .section-head p, #zillow .section-head p, #quote .section-head{display:none!important}
+  .section-head{margin-bottom:2px}
+  .section-head .eyebrow{display:none}
+  h2{font-size:12pt; margin:2px 0}
+  h3{font-size:10pt; margin:0 0 2px}
+  section.block{padding:3px 0}
+  .card{padding:5px 7px}
+  .results{grid-template-columns:repeat(3,1fr)!important; gap:4px; margin-bottom:4px}
+  .result{padding:3px 6px}
+  .result dd{font-size:10.5pt}
+  .result dd small, .result dt{font-size:7.5pt}
+  #calculator .card > h3{display:none}
+  .diagram-box{padding:3px}
+  .diagram-box svg{max-height:1.85in}
+  .legend{margin-top:2px; font-size:7.5pt}
+  #flags .flag{font-size:8pt; padding:2px 6px; margin:2px 0}
+  #costs .grid-3{grid-template-columns:repeat(3,1fr)!important; gap:6px}
+  #materials .tag, #materials h4, #materials ul, #materials .small{display:none!important}
+  .price{font-size:11pt}
+  .bench{display:none!important}
+  #funding .grid-2{grid-template-columns:1fr!important}
+  #funding > .wrap > .grid-2{display:block}
+  #programs{display:block!important}
+  #programs .grid-2{display:grid!important; grid-template-columns:1fr 1fr!important; gap:4px!important}
+  .program{padding:3px 6px; gap:1px; font-size:8pt}
+  .program h3{font-size:9pt}
+  .program p{display:none}
+  .badge{font-size:7pt; padding:0 6px}
+  #permits{margin-top:4px!important; font-size:8pt}
+  #permits .result dd{display:none}
+  #permits .grid-2{gap:4px}
+  #permits .grid-2{grid-template-columns:1fr 1fr!important}
+  #permits .result{padding:2px 6px}
+  #permits h3{margin-bottom:2px}
+  #zillow .card .field{margin-top:2px!important}
+  #tourNotes{height:0.32in}
+  .spec{font-size:7.2pt; line-height:1.2}
+  .score .progress{display:none}
+  #zillow .card{padding:4px 7px}
+  #checklist{columns:2; column-gap:22px}
+  .check-item{padding:1px 0; break-inside:avoid; font-size:8.5pt}; display:flex
+  .check-item label span{display:none}
+  .check-item input{width:12px; height:12px; margin-top:1px}
+  .group-title{margin:4px 0 1px; font-size:9pt; break-after:avoid}
+  .score{padding:4px 8px; margin-bottom:4px; gap:10px}
+  .score .big{font-size:11pt}
+  #tourNotes{min-height:0; height:0.45in; font-size:8pt}
+  #zillow .field label{font-size:8pt}
+  #quote .card > h3{display:none}
+  .spec{font-size:7.6pt; line-height:1.25; padding:5px 7px}
+  footer.site{display:none!important}
+  #flags{display:none!important}
+  #permits > p{display:none}
+  .check-item label{font-size:8.5pt}
+  .check-item label.small{font-size:7.5pt}
+  #zillow .field{margin-top:4px!important}
+  .page-break{break-before:page}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "NM Ramp & Home Access Planner",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any modern web browser (works offline)",
+      "description": "Free wheelchair ramp slope, landing, footprint and cost-range planner for Rio Rancho and Las Cruces, New Mexico, with a funding finder and a printable homebuyer access checklist.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "areaServed": [
+        { "@type": "City", "name": "Rio Rancho", "containedInPlace": { "@type": "State", "name": "New Mexico" } },
+        { "@type": "City", "name": "Las Cruces", "containedInPlace": { "@type": "State", "name": "New Mexico" } }
+      ],
+      "isAccessibleForFree": true,
+      "inLanguage": "en-US"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "How long does a wheelchair ramp need to be for a 1:12 slope?", "acceptedAnswer": { "@type": "Answer", "text": "At the ADA-recommended 1:12 slope, every 1 inch of vertical rise needs 12 inches (1 foot) of ramp run. A 21-inch porch rise needs about 21 feet of ramp, plus level landings at the top, bottom, and at any turns." } },
+        { "@type": "Question", "name": "When does a ramp need a rest landing?", "acceptedAnswer": { "@type": "Answer", "text": "The 2010 ADA Standards limit a single ramp run to 30 inches of rise (30 feet of run at 1:12). When the total rise is more than 30 inches, a level intermediate landing is needed between runs. Landings are at least 60 inches long, and 60 by 60 inches where the ramp changes direction." } },
+        { "@type": "Question", "name": "Does the ADA apply to a private home in New Mexico?", "acceptedAnswer": { "@type": "Answer", "text": "The ADA Standards generally apply to public accommodations and government facilities, not private single-family homes. They are still the most widely used safety benchmark for home ramps. Local building permits and codes may apply, so check with the City of Rio Rancho, the City of Las Cruces, or your county before building." } },
+        { "@type": "Question", "name": "Can I get a free wheelchair ramp in New Mexico?", "acceptedAnswer": { "@type": "Answer", "text": "The New Mexico Ramp Project is a volunteer nonprofit that builds free wooden ramps for older adults and people with mobility challenges, at no cost to the household. Its service area includes Sandoval County (Rio Rancho) and Dona Ana County (Las Cruces). Households request a ramp or are referred by a local health provider or agency." } },
+        { "@type": "Question", "name": "What help is available for veterans who need a home ramp?", "acceptedAnswer": { "@type": "Answer", "text": "The VA Home Improvements and Structural Alterations (HISA) benefit can pay for medically necessary changes such as permanent ramping for entrance to or exit from a primary residence. VA Specially Adapted Housing (SAH) and Special Home Adaptation (SHA) grants help eligible veterans with certain service-connected disabilities adapt a permanent home, which can include ramps." } },
+        { "@type": "Question", "name": "Is there ramp help for mobile home residents in Las Cruces?", "acceptedAnswer": { "@type": "Answer", "text": "The City of Las Cruces Home Rehabilitation Program includes a Mobile Home Ramp Installation Program for low- and moderate-income residents who live in a mobile home and have a qualifying disability. Household income must be at or below 80 percent of area median income." } },
+        { "@type": "Question", "name": "How do I measure the rise?", "acceptedAnswer": { "@type": "Answer", "text": "Use a tape measure held straight up from the ground or landing at the bottom of the steps to the top of the door threshold. If the ground slopes, measure at the highest point the ramp must reach and tell your installer about the slope." } }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<div class="preview-bar" role="note"><div class="wrap"><strong>Free community preview.</strong> Independent planning tool for families, caregivers, veterans and homebuyers in Rio Rancho &amp; Las Cruces. Not a government agency, not affiliated with the VA, the City of Rio Rancho, the City of Las Cruces, or the New Mexico Ramp Project. Always confirm requirements with the official program or permit office.</div></div>
+
+<header class="site">
+  <div class="wrap hdr">
+    <a class="brand" href="#top" aria-label="NM Ramp and Home Access Planner, back to top">
+      <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="14" fill="#0F766E"/><circle cx="48" cy="15" r="7" fill="#F2C14E"/><path d="M6 52 L40 24 H56 V52 Z" fill="#FAF8F4"/><path d="M6 52 L40 24" stroke="#C25934" stroke-width="4" stroke-linecap="round"/><rect x="40" y="18" width="16" height="6" rx="2" fill="#C25934"/></svg>
+      <span><b>NM Ramp &amp; Home Access Planner</b><span>Rio Rancho &amp; Las Cruces, New Mexico</span></span>
+    </a>
+    <nav class="main" aria-label="Main">
+      <ul>
+        <li><a href="#calculator">Calculator</a></li>
+        <li><a href="#costs">Costs</a></li>
+        <li><a href="#funding">Funding help</a></li>
+        <li><a href="#zillow">Homebuyer checklist</a></li>
+        <li><a href="#quote">Project spec</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
+    <div class="textsize" role="group" aria-label="Text size">
+      <button type="button" id="tsNormal" aria-pressed="true">Normal</button>
+      <button type="button" id="tsLarge" aria-pressed="false">Large Text</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<div class="print-only print-head" id="top">
+  <h1>NM Ramp &amp; Home Access Planner — Project Spec &amp; Checklist</h1>
+  <div>Rio Rancho &amp; Las Cruces, New Mexico · Planning estimate only · Printed <span id="printDate"></span></div>
+</div>
+
+<section class="hero" aria-labelledby="heroTitle">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Free · Private · Works offline · No sign-up</span>
+      <h1 id="heroTitle">Plan a safe way in and out of your New Mexico home.</h1>
+      <p class="lead">Measure one number — the height from the ground to your doorway — and see how long a wheelchair ramp needs to be, how many landings it needs, how much yard it takes, what wood, aluminum or concrete might cost, and which <strong>free or veteran programs to call first</strong> before paying out of pocket.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#calculator">Start with the ramp calculator</a>
+        <a class="btn btn-outline" href="#funding">Find free &amp; grant help</a>
+        <button class="btn btn-outline" type="button" id="printTop">Print Project Spec &amp; Checklist</button>
+      </div>
+      <ul class="trust">
+        <li>ADA 1:12 planning math</li>
+        <li>Official .gov &amp; nonprofit links, checked</li>
+        <li>Nothing you type is sent anywhere</li>
+        <li>Large-text mode for easier reading</li>
+      </ul>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 420 300" role="img" aria-label="">
+        <rect width="420" height="300" rx="12" fill="#F3EEE4"/>
+        <circle cx="350" cy="58" r="30" fill="#F2C14E" opacity=".85"/>
+        <path d="M0 215 L90 165 L170 205 L260 150 L340 200 L420 170 V300 H0 Z" fill="#E4D3BC"/>
+        <path d="M0 240 L120 205 L230 238 L330 210 L420 232 V300 H0 Z" fill="#D8C2A4"/>
+        <rect x="250" y="92" width="130" height="118" fill="#C98C62" stroke="#7A5236" stroke-width="3"/>
+        <path d="M240 94 L315 52 L390 94 Z" fill="#9A4326" stroke="#6E2F1A" stroke-width="3"/>
+        <rect x="292" y="122" width="46" height="62" fill="#0F766E" stroke="#0B5751" stroke-width="3"/>
+        <rect x="196" y="172" width="96" height="14" fill="#EFE7DA" stroke="#7A5236" stroke-width="2"/>
+        <path d="M20 214 L196 186 L196 214 Z" fill="#F6F1E7" stroke="#7A5236" stroke-width="2"/>
+        <path d="M20 206 L196 178" stroke="#C25934" stroke-width="5" stroke-linecap="round"/>
+        <path d="M52 212 V196 M110 206 V190 M168 196 V181" stroke="#7A5236" stroke-width="3"/>
+        <circle cx="92" cy="150" r="13" fill="#F1C9A5" stroke="#5B4636" stroke-width="2"/>
+        <path d="M92 163 V190 M92 172 L78 182 M92 172 L106 180 M92 190 L84 206 M92 190 L102 206" stroke="#0F766E" stroke-width="5" stroke-linecap="round" fill="none"/>
+        <circle cx="70" cy="196" r="15" fill="none" stroke="#162436" stroke-width="4"/>
+        <circle cx="84" cy="206" r="5" fill="#162436"/>
+        <text x="22" y="278" font-family="system-ui, sans-serif" font-size="17" font-weight="700" fill="#162436">1 inch of rise → 12 inches of ramp</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CALCULATOR ===================== -->
+<section class="block" id="calculator" aria-labelledby="calcTitle">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Step 1 · Measure &amp; plan</span>
+      <h2 id="calcTitle">Ramp Slope, Landing &amp; Layout Calculator</h2>
+      <p class="lead">Measure the <strong>vertical rise</strong>: the height from the ground (or sidewalk, driveway) up to the door threshold. Include any step. The blueprint and results update as you change anything.</p>
+    </div>
+    <div class="grid-2">
+      <form class="card calc-controls" id="calcForm" aria-label="Ramp calculator inputs" onsubmit="return false">
+        <fieldset>
+          <legend><label for="riseNum">Total vertical rise (inches)</label></legend>
+          <div class="rise-row">
+            <input type="range" id="riseRange" min="1" max="72" step="0.5" value="21" aria-label="Total vertical rise slider, inches">
+            <div class="num"><input type="number" id="riseNum" min="1" max="72" step="0.5" value="21" inputmode="decimal" aria-describedby="riseHint"><span aria-hidden="true">in</span></div>
+          </div>
+          <span class="hint" id="riseHint">Typical steps are about 7 inches each. Allowed range: 1 to 72 inches.</span>
+          <div class="chips" role="group" aria-label="Rise presets">
+            <button type="button" class="chip" data-rise="7">1 Step (7″)</button>
+            <button type="button" class="chip" data-rise="14">2 Steps (14″)</button>
+            <button type="button" class="chip" data-rise="21" aria-pressed="true">3 Steps / Porch (21″)</button>
+            <button type="button" class="chip" data-rise="36">Mobile Home / High Deck (36″)</button>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Slope standard</legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="slope" value="12" checked><span><b>1:12 — ADA recommended</b><span class="d">1 foot of ramp for every 1 inch of rise. The usual standard for independent wheelchair use.</span></span></label>
+            <label class="choice"><input type="radio" name="slope" value="14"><span><b>1:14 — Gentle / power chair</b><span class="d">Longer and easier to push or drive up. Helpful for heavier power chairs, fatigue, or caregivers pushing.</span></span></label>
+            <label class="choice"><input type="radio" name="slope" value="10"><span><b>1:10 — Assisted / caregiver (short residential runs)</b><span class="d">Steeper than ADA. Only consider for short runs where someone always helps, and confirm with an occupational therapist or installer.</span></span></label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Layout style</legend>
+          <div class="seg" role="radiogroup" aria-label="Layout style">
+            <label><input type="radio" name="layout" value="auto" checked><span>Auto-recommended</span></label>
+            <label><input type="radio" name="layout" value="straight"><span>Straight run</span></label>
+            <label><input type="radio" name="layout" value="l"><span>L-turn (90°)</span></label>
+            <label><input type="radio" name="layout" value="u"><span>U-switchback (180°)</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset style="margin-bottom:0">
+          <legend>Your city</legend>
+          <div class="seg" role="radiogroup" aria-label="City">
+            <label><input type="radio" name="city" value="riorancho" checked><span>Rio Rancho <span class="sr-only">(Sandoval County)</span></span></label>
+            <label><input type="radio" name="city" value="lascruces"><span>Las Cruces <span class="sr-only">(Doña Ana County)</span></span></label>
+          </div>
+          <div class="flag info" id="cityNote" style="margin-bottom:0"></div>
+        </fieldset>
+      </form>
+
+      <div class="card" aria-labelledby="resultsTitle">
+        <h3 id="resultsTitle">Your ramp plan</h3>
+        <dl class="results" id="results" aria-live="polite">
+          <div class="result"><dt>Total ramp run (sloped length)</dt><dd id="outRun">—</dd></div>
+          <div class="result"><dt>Slope</dt><dd id="outSlope">—</dd></div>
+          <div class="result"><dt>Intermediate 60″ × 60″ rest landings required</dt><dd id="outLandings">—</dd></div>
+          <div class="result"><dt>Ramp sections (runs)</dt><dd id="outRuns">—</dd></div>
+          <div class="result"><dt>Top door landing &amp; bottom approach</dt><dd id="outTopBottom">—</dd></div>
+          <div class="result"><dt>Total footprint (fits inside)</dt><dd id="outFoot">—</dd></div>
+          <div class="result wide"><dt>Handrails &amp; edge protection</dt><dd id="outRails">—</dd></div>
+        </dl>
+        <div class="diagram-box">
+          <svg id="diagram" viewBox="0 0 640 440" role="img" aria-labelledby="diagramTitle diagramDesc">
+            <title id="diagramTitle">Ramp blueprint diagram</title>
+            <desc id="diagramDesc">Plan view of the ramp layout.</desc>
+          </svg>
+        </div>
+        <ul class="legend" aria-label="Diagram legend">
+          <li><span class="swatch" style="background:#F6E3C5"></span>Sloped ramp run</li>
+          <li><span class="swatch" style="background:#CFE6E2"></span>Level landing</li>
+          <li><span class="swatch" style="background:#E8CDBB"></span>House / porch wall</li>
+          <li><span class="swatch" style="background:#C25934; border-color:#C25934"></span>Handrail</li>
+        </ul>
+        <div id="flags"></div>
+        <div class="cta-row no-print">
+          <a class="btn btn-primary btn-sm" href="#costs">See cost ranges ↓</a>
+          <a class="btn btn-outline btn-sm" href="#quote">Build my project spec ↓</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== COSTS ===================== -->
+<section class="block" id="costs" aria-labelledby="costTitle">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Step 2 · Budget honestly</span>
+      <h2 id="costTitle">Material &amp; Regional Cost Estimator</h2>
+      <p class="lead">Compare the three common permanent ramp materials for <span class="cityName">Rio Rancho</span>. Ranges are <strong>regional planning estimates</strong> based on published per-foot price guides and your calculated ramp length — <strong>not contractor quotes</strong>. Before paying anything, check the <a href="#funding">free and grant programs</a>.</p>
+    </div>
+    <div class="grid-3" id="materials"></div>
+    <div class="bench" id="benchmarks"></div>
+  </div>
+</section>
+
+<!-- ===================== FUNDING ===================== -->
+<section class="block" id="funding" aria-labelledby="fundTitle">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Step 3 · Check help before paying</span>
+      <h2 id="fundTitle">New Mexico Free &amp; Grant Funding Finder</h2>
+      <p class="lead">Answer three quick questions to see which real programs your family should call <strong>first</strong>. Every link goes to the official program page and was checked on December 21, 2026.</p>
+    </div>
+    <div class="grid-2">
+      <form class="card finder-form no-print" id="fundForm" onsubmit="return false" aria-label="Funding finder questions">
+        <fieldset>
+          <legend>1. Is the person who needs the ramp a veteran or service member?</legend>
+          <div class="seg" role="radiogroup" aria-label="Veteran status">
+            <label><input type="radio" name="vet" value="yes"><span>Yes</span></label>
+            <label><input type="radio" name="vet" value="no"><span>No</span></label>
+            <label><input type="radio" name="vet" value="unsure" checked><span>Not sure</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>2. Who is in the household?</legend>
+          <div class="choices">
+            <label class="choice"><input type="checkbox" name="who" value="senior"><span><b>Someone age 65 or older</b></span></label>
+            <label class="choice"><input type="checkbox" name="who" value="medicaid"><span><b>Someone on Medicaid (Turquoise Care) or with a disability</b></span></label>
+            <label class="choice"><input type="checkbox" name="who" value="mobile"><span><b>The home is a mobile / manufactured home</b></span></label>
+            <label class="choice"><input type="checkbox" name="who" value="lowincome"><span><b>Low or moderate household income</b></span></label>
+          </div>
+        </fieldset>
+        <fieldset style="margin-bottom:0">
+          <legend>3. Where is the home?</legend>
+          <div class="seg" role="radiogroup" aria-label="Funding city">
+            <label><input type="radio" name="fcity" value="riorancho" checked><span>Rio Rancho</span></label>
+            <label><input type="radio" name="fcity" value="lascruces"><span>Las Cruces</span></label>
+          </div>
+        </fieldset>
+        <div class="flag ok" id="fundSummary" role="status" aria-live="polite"></div>
+      </form>
+      <div>
+        <div class="grid-2" id="programs" style="grid-template-columns:1fr"></div>
+      </div>
+    </div>
+    <div class="card" id="permits" style="margin-top:24px"></div>
+  </div>
+</section>
+
+<!-- ===================== ZILLOW CHECKLIST ===================== -->
+<section class="block" id="zillow" aria-labelledby="zTitle">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Step 4 · Buying, selling or touring</span>
+      <h2 id="zTitle">Homebuyer &amp; Aging-in-Place Access Checklist</h2>
+      <p class="lead">Touring homes in <span class="cityName">Rio Rancho</span> or Las Cruces — on Zillow or in person — for an aging parent, a wheelchair user, or a veteran? Tick what you checked at each showing. Your answers stay on this device and print as a clean <strong>Tour Scorecard</strong> you can bring to your agent, inspector, or a ramp installer.</p>
+    </div>
+    <div class="card">
+      <div class="form-grid no-print" style="margin-bottom:16px">
+        <div class="field"><label for="tourAddress">Home address or Zillow listing nickname (optional)</label><input type="text" id="tourAddress" maxlength="120" placeholder="e.g., 3BR on Northern Blvd"></div>
+        <div class="field"><label for="tourDate">Tour date (optional)</label><input type="text" id="tourDate" maxlength="40" placeholder="e.g., Dec 21, 2026"></div>
+      </div>
+      <div class="print-only" id="tourPrintMeta"></div>
+      <div class="score" role="status" aria-live="polite">
+        <div><div class="big" id="scoreText">0 of 17 checked</div><div class="small" id="scoreNote">Tick items as you check them during the tour.</div></div>
+        <div class="progress" aria-hidden="true"><div id="scoreBar"></div></div>
+        <div><strong id="concernText">0 concerns flagged</strong></div>
+      </div>
+      <div id="checklist"></div>
+      <div class="field" style="margin-top:16px"><label for="tourNotes">Notes for this home</label><textarea id="tourNotes" maxlength="800" placeholder="e.g., Front step 14 in; side garage door is level; HOA approval needed for exterior ramp."></textarea></div>
+      <div class="cta-row no-print no-print-actions">
+        <button type="button" class="btn btn-primary" id="printScore">Print Tour Scorecard</button>
+        <button type="button" class="btn btn-outline" id="copyScore">Copy scorecard text</button>
+        <button type="button" class="btn btn-outline" id="resetScore">Clear checklist</button>
+      </div>
+      <p class="status" id="scoreStatus" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SPEC + QUOTE ===================== -->
+<section class="block" id="quote" aria-labelledby="qTitle">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Step 5 · Talk to an installer</span>
+      <h2 id="qTitle">Ramp Project Spec Sheet &amp; Local Quote Request</h2>
+      <p class="lead">Your calculator measurements, city, material preference and timeline are turned into a clean spec sheet. Copy it, print it, or email it to <em>any</em> local ramp, mobility or remodeling installer so every bid compares the same project.</p>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Your Ramp Project Spec Sheet</h3>
+        <div class="form-grid no-print" style="margin-bottom:14px">
+          <div class="field"><label for="specMaterial">Preferred material</label>
+            <select id="specMaterial"><option value="none">No preference yet — compare all</option><option value="wood">Pressure-treated wood</option><option value="aluminum">Modular aluminum</option><option value="concrete">Poured concrete</option></select></div>
+          <div class="field"><label for="specTimeline">Timeline</label>
+            <select id="specTimeline"><option value="asap">As soon as possible (hospital discharge / urgent)</option><option value="month" selected>Within 1 month</option><option value="quarter">Within 1–3 months</option><option value="planning">Just planning / comparing homes</option></select></div>
+        </div>
+        <pre class="spec" id="specText" aria-label="Ramp project spec sheet"></pre>
+        <div class="cta-row no-print">
+          <button type="button" class="btn btn-primary" id="copySpec">Copy spec sheet</button>
+          <button type="button" class="btn btn-outline" id="printSpec">Print Project Spec &amp; Checklist</button>
+          <a class="btn btn-outline" id="emailSpec" href="#">Email spec sheet</a>
+        </div>
+        <p class="status" id="specStatus" role="status" aria-live="polite"></p>
+      </div>
+      <div class="card quote-form-col">
+        <h3>Request a Local Quote</h3>
+        <div class="partner-slot"><strong>Rio Rancho / Las Cruces Partner Slot — not yet connected.</strong> No local installer has signed on yet, so this preview does <strong>not</strong> send your information anywhere. It checks your entries and creates a quote brief you can copy or email to the installer you choose.</div>
+        <form id="quoteForm" novalidate>
+          <div class="form-grid">
+            <div class="field"><label for="qName">Your name</label><input type="text" id="qName" autocomplete="name" required><span class="err" id="errName"></span></div>
+            <div class="field"><label for="qPhone">Phone</label><input type="tel" id="qPhone" autocomplete="tel" inputmode="tel"><span class="err" id="errContact"></span></div>
+            <div class="field"><label for="qEmail">Email</label><input type="email" id="qEmail" autocomplete="email" inputmode="email"><span class="hint">Phone or email — at least one.</span></div>
+            <div class="field"><label for="qCity">City</label><select id="qCity"><option value="riorancho">Rio Rancho</option><option value="lascruces">Las Cruces</option><option value="other">Nearby / unincorporated county</option></select></div>
+            <div class="field"><label for="qZip">ZIP code (optional)</label><input type="text" id="qZip" inputmode="numeric" maxlength="10" autocomplete="postal-code"><span class="err" id="errZip"></span></div>
+            <div class="field"><label for="qContactPref">Best way to reach you</label><select id="qContactPref"><option>Phone call</option><option>Text message</option><option>Email</option></select></div>
+            <div class="field full"><label for="qNotes">Anything an installer should know? (optional)</label><textarea id="qNotes" maxlength="600" placeholder="e.g., Mobile home, narrow side yard, HOA, need ramp before discharge on Jan 5."></textarea></div>
+            <div class="field full"><label class="choice"><input type="checkbox" id="qConsent"><span><b>I understand this preview does not send my details</b><span class="d">It only prepares a brief on this device for me to copy or email myself.</span></span></label><span class="err" id="errConsent"></span></div>
+          </div>
+          <div class="cta-row">
+            <button type="submit" class="btn btn-accent">Create my quote brief</button>
+          </div>
+        </form>
+        <div id="briefWrap" hidden>
+          <h4 style="margin-top:18px">Quote brief (ready to copy)</h4>
+          <pre class="spec" id="briefText"></pre>
+          <div class="cta-row">
+            <button type="button" class="btn btn-primary" id="copyBrief">Copy quote brief</button>
+            <a class="btn btn-outline" id="emailBrief" href="#">Email quote brief</a>
+          </div>
+        </div>
+        <p class="status" id="quoteStatus" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== GEAR ===================== -->
+<section class="block" id="gear" aria-labelledby="gTitle">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Help for today</span>
+      <h2 id="gTitle">Everyday Home-Access Gear</h2>
+      <p class="lead">While a permanent ramp is planned, funded or built, these simple items can make a doorway or a single step safer. They are <strong>not</strong> a substitute for a properly sloped permanent ramp.</p>
+    </div>
+    <div class="grid-4" id="gearGrid"></div>
+    <p class="small muted shop-note" style="margin-top:14px" id="shopNote"></p>
+  </div>
+</section>
+
+<!-- ===================== GUMROAD ===================== -->
+<section class="block" id="gumroad" aria-labelledby="gumTitle">
+  <div class="wrap">
+    <div class="card" style="display:flex; gap:20px; align-items:center; flex-wrap:wrap">
+      <div style="flex:1 1 420px">
+        <span class="eyebrow">From the maker of this planner</span>
+        <h2 id="gumTitle" style="font-size:calc(1.4rem * var(--scale))">More private, offline home &amp; household tools</h2>
+        <p style="margin:0">This planner was built by Steven A (Kritick), a New Mexico dad. His small ValueWorks shop offers simple offline tools that keep your information on your own device.</p>
+      </div>
+      <a class="btn btn-outline" href="https://stevenamador0.gumroad.com" target="_blank" rel="noopener">Visit ValueWorks on Gumroad</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FAQ ===================== -->
+<section class="block" id="faq" aria-labelledby="faqTitle">
+  <div class="wrap">
+    <div class="section-head"><span class="eyebrow">Good to know</span><h2 id="faqTitle">Common Questions</h2></div>
+    <details class="faq" open><summary>How long does a wheelchair ramp need to be for a 1:12 slope?</summary><p>At the ADA-recommended 1:12 slope, every 1 inch of vertical rise needs 12 inches (1 foot) of ramp run. A 21-inch porch rise needs about 21 feet of ramp, plus level landings at the top, bottom, and at any turns.</p></details>
+    <details class="faq"><summary>When does a ramp need a rest landing?</summary><p>The 2010 ADA Standards limit a single ramp run to 30 inches of rise (30 feet of run at 1:12). When the total rise is more than 30 inches, a level intermediate landing is needed between runs. Landings are at least 60 inches long, and 60 by 60 inches where the ramp changes direction.</p></details>
+    <details class="faq"><summary>Does the ADA apply to a private home in New Mexico?</summary><p>The ADA Standards generally apply to public accommodations and government facilities, not private single-family homes. They are still the most widely used safety benchmark for home ramps. Local building permits and codes may apply, so check with the City of Rio Rancho, the City of Las Cruces, or your county before building.</p></details>
+    <details class="faq"><summary>Can I get a free wheelchair ramp in New Mexico?</summary><p>The New Mexico Ramp Project is a volunteer nonprofit that builds free wooden ramps for older adults and people with mobility challenges, at no cost to the household. Its service area includes Sandoval County (Rio Rancho) and Doña Ana County (Las Cruces). Households request a ramp or are referred by a local health provider or agency.</p></details>
+    <details class="faq"><summary>What help is available for veterans who need a home ramp?</summary><p>The VA Home Improvements and Structural Alterations (HISA) benefit can pay for medically necessary changes such as permanent ramping for entrance to or exit from a primary residence. VA Specially Adapted Housing (SAH) and Special Home Adaptation (SHA) grants help eligible veterans with certain service-connected disabilities adapt a permanent home, which can include ramps.</p></details>
+    <details class="faq"><summary>Is there ramp help for mobile home residents in Las Cruces?</summary><p>The City of Las Cruces Home Rehabilitation Program includes a Mobile Home Ramp Installation Program for low- and moderate-income residents who live in a mobile home and have a qualifying disability. Household income must be at or below 80 percent of area median income.</p></details>
+    <details class="faq"><summary>How do I measure the rise?</summary><p>Use a tape measure held straight up from the ground or landing at the bottom of the steps to the top of the door threshold. If the ground slopes, measure at the highest point the ramp must reach and tell your installer about the slope.</p></details>
+  </div>
+</section>
+</main>
+
+<footer class="site">
+  <div class="wrap foot-grid">
+    <div>
+      <h2>NM Ramp &amp; Home Access Planner</h2>
+      <p>A free planning aid for families, caregivers, veterans, homebuyers and agents in Rio Rancho and Las Cruces, New Mexico. Calculations follow widely used ADA ramp guidance for planning only. They are not engineering, medical, legal or permit advice.</p>
+      <p class="noprint"><button type="button" class="btn btn-outline btn-sm" id="printFooter">Print Project Spec &amp; Checklist</button></p>
+    </div>
+    <div>
+      <h2>Official resources</h2>
+      <ul id="footerLinks"></ul>
+    </div>
+  </div>
+</footer>
+
+<script>
+"use strict";
+/* =====================================================================
+   SHOP_CONFIG — Steven: paste your @xitzkrit TikTok Shop product links
+   into "url" below. Leave url "" and the card shows "Link coming soon".
+   Set disclosure to your affiliate disclosure text if links are affiliate.
+   ===================================================================== */
+const SHOP_CONFIG = {
+  tiktokHandle: "@xitzkrit",
+  disclosure: "",
+  items: [
+    { id: "threshold", name: "Rubber doorway threshold ramp", why: "Smooths a raised door threshold or a lip of up to a few inches so a walker, wheelchair or stroller rolls through.", url: "", icon: "threshold" },
+    { id: "portable",  name: "Portable folding suitcase ramp", why: "A temporary ramp for 1–2 steps, visits to family, or getting home from the hospital before a permanent ramp is ready.", url: "", icon: "portable" },
+    { id: "grabbar",   name: "Stainless steel bathroom grab bars", why: "Support near the toilet and shower. Have them anchored into studs or proper blocking by someone qualified.", url: "", icon: "grabbar" },
+    { id: "treads",    name: "Heavy-duty anti-slip outdoor stair treads", why: "Adds grip on painted, dusty or monsoon-wet steps and porch surfaces.", url: "", icon: "treads" }
+  ]
+};
+
+/* ---------- Official resource links (HTTP-checked Dec 21, 2026) ---------- */
+const LINKS = {
+  nmramp: "https://www.nmramp.org/",
+  nmrampRequest: "https://nmramps-a7b0crh4cvb8f2ep.centralus-01.azurewebsites.net/Admin/RequestARamp",
+  nmrampContact: "https://www.nmramp.org/contact/",
+  hisa: "https://www.prosthetics.va.gov/psas/HISA2.asp",
+  hisaForm: "https://www.va.gov/forms/10-0103/",
+  sah: "https://www.va.gov/housing-assistance/disability-housing-grants/",
+  lcRehab: "https://lascruces.gov/resident/resident-resources/housing-resources/home-rehabilitation/",
+  lcPermits: "https://lascruces.gov/property/remodeling-and-construction/",
+  rrBuilding: "https://www.rrnm.gov/77/Building-Division",
+  rrPlanning: "https://www.rrnm.gov/78/Planning-Zoning-Division",
+  sandoval: "https://www.sandovalcountynm.gov/departments/planning-zoning/",
+  donaana: "https://www.donaana.gov/departments/community_services/building_services/",
+  cid: "https://www.rld.nm.gov/construction-industries/about-us/",
+  altsd: "https://www.aging.nm.gov/",
+  medicaid: "https://www.hca.nm.gov/get-help/turquoise-care-nm-medicaid-managed-care-program",
+  adaGuide: "https://www.access-board.gov/ada/guides/chapter-4-ramps-and-curb-ramps/",
+  homeyouRR: "https://www.homeyou.com/nm/wheelchair-ramp-rio-rancho-costs",
+  homeyouLC: "https://www.homeyou.com/nm/wheelchair-ramp-las-cruces-costs",
+  contractorPlus: "https://contractorplus.app/resources/construction-costs/install-handicap-ramp/albuquerque-nm",
+  materialGuide: "https://agewell-home.com/costs/wheelchair-ramp/materials/",
+  gumroad: "https://stevenamador0.gumroad.com"
+};
+
+const CITY = {
+  riorancho: { name: "Rio Rancho", county: "Sandoval County", bench: "$2,348–$13,151", benchUrl: LINKS.homeyouRR },
+  lascruces: { name: "Las Cruces", county: "Doña Ana County", bench: "$2,176–$12,193", benchUrl: LINKS.homeyouLC }
+};
+
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* storage blocked (private mode / file restrictions): app still works */ } }
+};
+
+/* ---------- Text size ---------- */
+function applyTextSize(large) {
+  document.documentElement.classList.toggle("text-large", large);
+  document.documentElement.classList.toggle("text-normal", !large);
+  $("#tsNormal").setAttribute("aria-pressed", String(!large));
+  $("#tsLarge").setAttribute("aria-pressed", String(large));
+  store.set("nmramp.textLarge", large);
+}
+$("#tsNormal").addEventListener("click", () => applyTextSize(false));
+$("#tsLarge").addEventListener("click", () => applyTextSize(true));
+applyTextSize(store.get("nmramp.textLarge", false));
+
+/* ---------- Formatting helpers ---------- */
+function fmtFtIn(inches) {
+  let total = Math.round(inches);
+  const ft = Math.floor(total / 12), inch = total - ft * 12;
+  if (ft === 0) return inch + "″";
+  return ft + "′" + (inch ? " " + inch + "″" : "");
+}
+function fmtFeet(inches) { return (inches / 12).toFixed(1).replace(/\.0$/, "") + " ft"; }
+function money(n) { return "$" + Math.round(n).toLocaleString("en-US"); }
+
+/* ---------- Calculator state ---------- */
+const state = Object.assign({ rise: 21, slope: 12, layout: "auto", city: "riorancho", material: "none", timeline: "month" }, store.get("nmramp.calc", {}));
+
+function compute(rise, slope, layout) {
+  const ratio = Number(slope);
+  const runIn = rise * ratio;                       // sloped run measured horizontally (planning)
+  const nRuns = Math.max(1, Math.ceil(rise / 30 - 1e-9)); // ADA: max 30" rise per run
+  const restLandings = nRuns - 1;
+  let chosen = layout;
+  let autoReason = "";
+  if (layout === "auto") {
+    if (runIn <= 16 * 12) { chosen = "straight"; autoReason = "Auto picked a straight run because the ramp run is 16 ft or less and usually fits a front yard or driveway edge."; }
+    else if (rise > 30) { chosen = "u"; autoReason = "Auto picked a U-switchback because the rise is over 30 inches, so the ramp needs more than one run; stacking the runs keeps the footprint compact."; }
+    else { chosen = "l"; autoReason = "Auto picked an L-turn because the straight footprint would be long; turning 90° lets the ramp follow the house or a side yard."; }
+  }
+  const turnLandings = chosen === "straight" ? 0 : 1;
+  // Intermediate landings in the layout: rest landings required by rise, plus a turn landing if a single run must be split to turn.
+  const layoutIntermediate = chosen === "straight" ? restLandings : Math.max(restLandings, 1);
+  const segments = nRuns + (chosen !== "straight" && restLandings === 0 ? 1 : 0);
+  const LAND = 60, WIDTH = 48; // 48" ramp deck width gives ≥36" clear between handrails
+  let footL, footW, legs;
+  if (chosen === "straight") {
+    footL = LAND + runIn + restLandings * LAND + LAND; // top landing + runs + rest landings + bottom landing
+    footW = LAND;
+    legs = [runIn];
+  } else {
+    const a = Math.ceil(segments / 2), b = segments - a;
+    const legA = runIn * a / segments, legB = runIn * b / segments;
+    legs = [legA, legB];
+    if (chosen === "l") {
+      // leg A leaves the top landing perpendicular to the house; leg B turns 90° and runs along the house to the bottom landing
+      const extraA = Math.max(0, a - 1), extraB = Math.max(0, b - 1);
+      footW = LAND + legA + extraA * LAND + LAND;            // depth out from the house
+      footL = LAND + legB + extraB * LAND + LAND;            // distance along the house, measured from the turn landing's near side
+      footL = Math.max(footL, LAND);
+    } else {
+      const extraA = Math.max(0, a - 1), extraB = Math.max(0, b - 1);
+      footL = LAND + Math.max(legA + extraA * LAND, legB + extraB * LAND) + LAND; // top/bottom landings + longer leg + switchback landing
+      footW = WIDTH * 2 + LAND;                              // two parallel ramp decks + 60" switchback width basis
+      footW = WIDTH + WIDTH + 60;
+    }
+  }
+  const railsRequired = rise > 6;
+  const railLfEach = runIn / 12 + 2; // + 12" extensions at top and bottom
+  return { rise, ratio, runIn, nRuns, restLandings, chosen, autoReason, turnLandings, layoutIntermediate, segments, legs, footL, footW, railsRequired, railLfEach, rampAreaLf: runIn / 12 };
+}
+
+let lastCalc = null;
+function renderCalc() {
+  const c = compute(state.rise, state.slope, state.layout);
+  lastCalc = c;
+  $("#outRun").innerHTML = fmtFtIn(c.runIn) + "<small>" + (c.runIn / 12).toFixed(2).replace(/\.?0+$/, "") + " ft of sloped ramp · " + c.segments + " section" + (c.segments > 1 ? "s" : "") + " in this layout</small>";
+  const pct = (100 / c.ratio).toFixed(1);
+  $("#outSlope").innerHTML = "1:" + c.ratio + "<small>" + pct + "% grade · " + (c.ratio === 12 ? "ADA recommended" : c.ratio === 14 ? "gentle / power chair" : "assisted only — steeper than ADA") + "</small>";
+  $("#outLandings").innerHTML = c.restLandings + "<small>" + (c.restLandings ? "Required because the rise is over 30″ (max 30″ rise per run)" + (c.chosen !== "straight" ? "; one rest landing doubles as the turn landing" : "") : "None required by rise: 30″ or less") + (c.chosen !== "straight" ? ". This layout adds " + (c.restLandings ? "its turn at that landing" : "1 turn landing (60″ × 60″) where the ramp changes direction") + "." : "") + "</small>";
+  $("#outRuns").innerHTML = c.nRuns + "<small>max 30″ rise per run (ADA §405.6)</small>";
+  $("#outTopBottom").innerHTML = "60″ × 60″ each<small>level top landing at the door for the door swing + level bottom landing / approach</small>";
+  $("#outFoot").innerHTML = fmtFtIn(c.footL) + " × " + fmtFtIn(c.footW) + "<small>about " + fmtFeet(c.footL) + " × " + fmtFeet(c.footW) + " — measure this area in your yard or driveway</small>";
+  $("#outRails").innerHTML = (c.railsRequired ? "Handrails required" : "Handrails not required by ADA") + "<small>" + (c.railsRequired ? "Rise is over 6″: handrails on both sides, about " + c.railLfEach.toFixed(1) + " linear ft each (" + (c.railLfEach * 2).toFixed(1) + " ft total, including 12″ extensions)." : "Rise is 6″ or less.") + " Edge protection (e.g., 2″ min. curbs) on both sides keeps wheels and walkers from slipping off.</small>";
+
+  // flags
+  const flags = [];
+  if (c.autoReason) flags.push('<div class="flag info"><strong>Layout: ' + layoutName(c.chosen) + ' (auto)</strong>' + esc(c.autoReason) + '</div>');
+  else flags.push('<div class="flag info"><strong>Layout: ' + layoutName(c.chosen) + '</strong>Chosen by you. Switch to Auto-recommended to let the planner suggest a layout.</div>');
+  if (c.ratio === 10) flags.push('<div class="flag warn"><strong>1:10 is steeper than the ADA-recommended 1:12.</strong>It can be hard or unsafe for someone pushing their own wheelchair. Use it only for short residential runs with help always available, and confirm with an occupational therapist or qualified installer.</div>');
+  if (c.rise > 30) flags.push('<div class="flag warn"><strong>Rise over 30″: ' + c.nRuns + ' runs with ' + c.restLandings + ' rest landing' + (c.restLandings > 1 ? "s" : "") + '.</strong>Long ramps take a lot of space and effort. Ask an occupational therapist or mobility dealer whether a vertical platform lift or a different entrance would suit better. (Note: VA HISA lists portable ramps, porch lifts and stair glides among excluded items.)</div>');
+  if (c.rise <= 6) flags.push('<div class="flag ok"><strong>Small rise (6″ or less).</strong>A short ramp or a threshold ramp may be enough. Check the doorway threshold too.</div>');
+  flags.push('<div class="flag ok"><strong>Planning aid, not a permit or engineering drawing.</strong>ADA ramp guidance is the common safety benchmark; private homes may still need a local building permit. See permit offices below.</div>');
+  $("#flags").innerHTML = flags.join("");
+
+  renderCityNote();
+  drawDiagram(c);
+  renderCosts(c);
+  renderSpec();
+  store.set("nmramp.calc", state);
+}
+function layoutName(l) { return l === "straight" ? "Straight run" : l === "l" ? "L-turn (90°)" : "U-switchback (180°)"; }
+
+function renderCityNote() {
+  const c = CITY[state.city];
+  let html;
+  if (state.city === "riorancho") {
+    html = '<strong>Rio Rancho (Sandoval County)</strong>Building permits in the city are handled by the <a href="' + LINKS.rrBuilding + '" target="_blank" rel="noopener">City of Rio Rancho Building Division</a> (voicemail (505) 891-5005, permits email listed on that page). Outside city limits, <a href="' + LINKS.sandoval + '" target="_blank" rel="noopener">Sandoval County Planning &amp; Zoning</a> checks zoning before state permits. Start free help with the <a href="' + LINKS.nmramp + '" target="_blank" rel="noopener">New Mexico Ramp Project</a>.';
+  } else {
+    html = '<strong>Las Cruces (Doña Ana County)</strong>Check permits with the <a href="' + LINKS.lcPermits + '" target="_blank" rel="noopener">City of Las Cruces remodeling &amp; construction permits page</a>; outside city limits, <a href="' + LINKS.donaana + '" target="_blank" rel="noopener">Doña Ana County Building Services</a>. Ask about the <a href="' + LINKS.lcRehab + '" target="_blank" rel="noopener">City Home Rehabilitation / Mobile Home Ramp Installation Program</a> and the <a href="' + LINKS.nmramp + '" target="_blank" rel="noopener">New Mexico Ramp Project</a>.';
+  }
+  $("#cityNote").innerHTML = html;
+  $$(".cityName").forEach(e => e.textContent = c.name);
+}
+
+/* ---------- SVG blueprint ---------- */
+function drawDiagram(c) {
+  const svg = $("#diagram");
+  const W = 640, H = 440, pad = 64;
+  const LAND = 60, RW = 48;
+  const parts = [];
+  const rampFill = "#F6E3C5", landFill = "#CFE6E2", stroke = "#4A4338", rail = "#C25934";
+  // Build geometry in inches, plan view. x right, y down. House wall along top (y=0).
+  const rects = []; // {x,y,w,h,type,label,dir}
+  let houseW;
+  const L = c.legs;
+  if (c.chosen === "straight") {
+    // top landing at house, ramp goes down, rest landings inserted evenly between runs, bottom landing
+    let y = 0;
+    rects.push({ x: 0, y, w: LAND, h: LAND, type: "land", label: "Top landing\n60″ × 60″" }); y += LAND;
+    const segLen = c.runIn / c.nRuns;
+    for (let i = 0; i < c.nRuns; i++) {
+      rects.push({ x: (LAND - RW) / 2, y, w: RW, h: segLen, type: "ramp", label: "Run " + (i + 1) + "\n" + fmtFtIn(segLen), dir: "v" }); y += segLen;
+      if (i < c.nRuns - 1) { rects.push({ x: 0, y, w: LAND, h: LAND, type: "land", label: "Rest\nlanding" }); y += LAND; }
+    }
+    rects.push({ x: 0, y, w: LAND, h: LAND, type: "land", label: "Bottom landing\n60″ × 60″" }); y += LAND;
+    houseW = LAND;
+  } else if (c.chosen === "l") {
+    const segs = c.segments, a = Math.ceil(segs / 2), b = segs - a;
+    const segLen = c.runIn / segs;
+    let y = 0;
+    rects.push({ x: 0, y, w: LAND, h: LAND, type: "land", label: "Top landing\n60″ × 60″" }); y += LAND;
+    for (let i = 0; i < a; i++) {
+      rects.push({ x: (LAND - RW) / 2, y, w: RW, h: segLen, type: "ramp", label: "Section " + (i + 1) + "\n" + fmtFtIn(segLen), dir: "v" }); y += segLen;
+      if (i < a - 1) { rects.push({ x: 0, y, w: LAND, h: LAND, type: "land", label: "Rest\nlanding" }); y += LAND; }
+    }
+    const turnY = y;
+    rects.push({ x: 0, y: turnY, w: LAND, h: LAND, type: "land", label: "90° turn\nlanding" });
+    let x = LAND;
+    for (let j = 0; j < b; j++) {
+      rects.push({ x, y: turnY + (LAND - RW) / 2, w: segLen, h: RW, type: "ramp", label: "Section " + (a + j + 1) + " · " + fmtFtIn(segLen), dir: "h" }); x += segLen;
+      if (j < b - 1) { rects.push({ x, y: turnY, w: LAND, h: LAND, type: "land", label: "Rest\nlanding" }); x += LAND; }
+    }
+    rects.push({ x, y: turnY, w: LAND, h: LAND, type: "land", label: "Bottom landing\n60″ × 60″" }); x += LAND;
+    houseW = Math.max(LAND, x);
+  } else {
+    const segs = c.segments, a = Math.ceil(segs / 2), b = segs - a;
+    const segLen = c.runIn / segs;
+    const totalW = RW * 2 + 60;
+    // left column: top landing + leg A going down; right column: leg B coming back up to bottom landing
+    rects.push({ x: 0, y: 0, w: LAND, h: LAND, type: "land", label: "Top\nlanding" });
+    let y = LAND;
+    for (let i = 0; i < a; i++) {
+      rects.push({ x: (LAND - RW) / 2, y, w: RW, h: segLen, type: "ramp", label: "Section " + (i + 1) + "\n" + fmtFtIn(segLen), dir: "v" }); y += segLen;
+      if (i < a - 1) { rects.push({ x: 0, y, w: LAND, h: LAND, type: "land", label: "Rest\nlanding" }); y += LAND; }
+    }
+    const legAEnd = y;
+    // compute right leg length
+    let rightLen = 0; for (let j = 0; j < b; j++) rightLen += segLen + (j < b - 1 ? LAND : 0);
+    const switchY = Math.max(legAEnd, LAND + rightLen);
+    // pad shorter leg with nothing; align switchback landing at bottom
+    rects.push({ x: 0, y: switchY, w: totalW, h: LAND, type: "land", label: "180° switchback landing" });
+    const rx = totalW - LAND;
+    let yr = switchY;
+    for (let j = 0; j < b; j++) {
+      yr -= segLen;
+      rects.push({ x: rx + (LAND - RW) / 2, y: yr, w: RW, h: segLen, type: "ramp", label: "Section " + (a + j + 1) + "\n" + fmtFtIn(segLen), dir: "v" });
+      if (j < b - 1) { yr -= LAND; rects.push({ x: rx, y: yr, w: LAND, h: LAND, type: "land", label: "Rest\nlanding" }); }
+    }
+    yr -= LAND;
+    rects.push({ x: rx, y: yr, w: LAND, h: LAND, type: "land", label: "Bottom\nlanding" });
+    houseW = totalW;
+  }
+  const maxX = Math.max(...rects.map(r => r.x + r.w), houseW), maxY = Math.max(...rects.map(r => r.y + r.h));
+  const s = Math.min((W - pad * 2) / maxX, (H - pad * 2 - 10) / (maxY + 18));
+  const ox = (W - maxX * s) / 2, oy = pad - 6 + 18 * s;
+  const X = v => ox + v * s, Y = v => oy + v * s;
+  // background grid
+  parts.push('<rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#FCFBF8"/>');
+  for (let gx = 0; gx < W; gx += 20) parts.push('<line x1="' + gx + '" y1="0" x2="' + gx + '" y2="' + H + '" stroke="#EEEAE1"/>');
+  for (let gy = 0; gy < H; gy += 20) parts.push('<line x1="0" y1="' + gy + '" x2="' + W + '" y2="' + gy + '" stroke="#EEEAE1"/>');
+  // house wall
+  parts.push('<rect x="' + X(-12) + '" y="' + (Y(0) - 18 * s - 0) + '" width="' + ((houseW + 24) * s) + '" height="' + (18 * s) + '" fill="#E8CDBB" stroke="#7A5236" stroke-width="1.5"/>');
+  parts.push('<text x="' + X(houseW / 2) + '" y="' + (Y(0) - 9 * s + 5) + '" text-anchor="middle" font-size="13" font-weight="700" fill="#4A2E1E" font-family="system-ui, sans-serif">HOUSE</text>');
+  // door on top landing
+  const doorW = 36;
+  parts.push('<rect x="' + X((LAND - doorW) / 2) + '" y="' + (Y(0) - 5) + '" width="' + (doorW * s) + '" height="7" fill="#0F766E"/>');
+  parts.push('<text x="' + X(LAND / 2) + '" y="' + (Y(0) - 9) + '" text-anchor="middle" font-size="11" fill="#0B5751" font-family="system-ui, sans-serif">Door</text>');
+
+  rects.forEach(r => {
+    const fill = r.type === "ramp" ? rampFill : landFill;
+    parts.push('<rect class="bp-' + r.type + '" x="' + X(r.x) + '" y="' + Y(r.y) + '" width="' + (r.w * s) + '" height="' + (r.h * s) + '" fill="' + fill + '" stroke="' + stroke + '" stroke-width="1.8"/>');
+    if (r.type === "ramp") {
+      // handrails on both sides
+      if (r.dir === "v") {
+        parts.push('<line x1="' + (X(r.x) + 3) + '" y1="' + Y(r.y) + '" x2="' + (X(r.x) + 3) + '" y2="' + Y(r.y + r.h) + '" stroke="' + rail + '" stroke-width="3"/>');
+        parts.push('<line x1="' + (X(r.x + r.w) - 3) + '" y1="' + Y(r.y) + '" x2="' + (X(r.x + r.w) - 3) + '" y2="' + Y(r.y + r.h) + '" stroke="' + rail + '" stroke-width="3"/>');
+      } else {
+        parts.push('<line x1="' + X(r.x) + '" y1="' + (Y(r.y) + 3) + '" x2="' + X(r.x + r.w) + '" y2="' + (Y(r.y) + 3) + '" stroke="' + rail + '" stroke-width="3"/>');
+        parts.push('<line x1="' + X(r.x) + '" y1="' + (Y(r.y + r.h) - 3) + '" x2="' + X(r.x + r.w) + '" y2="' + (Y(r.y + r.h) - 3) + '" stroke="' + rail + '" stroke-width="3"/>');
+      }
+      // slope hatch lines
+      const n = Math.max(2, Math.floor((r.dir === "v" ? r.h : r.w) / 24));
+      for (let k = 1; k < n; k++) {
+        if (r.dir === "v") { const yy = Y(r.y + r.h * k / n); parts.push('<line x1="' + (X(r.x) + 6) + '" y1="' + yy + '" x2="' + (X(r.x + r.w) - 6) + '" y2="' + yy + '" stroke="#C9A66B" stroke-width="1"/>'); }
+        else { const xx = X(r.x + r.w * k / n); parts.push('<line x1="' + xx + '" y1="' + (Y(r.y) + 6) + '" x2="' + xx + '" y2="' + (Y(r.y + r.h) - 6) + '" stroke="#C9A66B" stroke-width="1"/>'); }
+      }
+    }
+    const lines = r.label.split("\n");
+    const fits = (r.dir === "h" ? r.w : r.w) * s > 44 && (r.dir === "h" ? r.h : r.h) * s > 26;
+    if (fits) {
+      const cx = X(r.x + r.w / 2), cy = Y(r.y + r.h / 2);
+      lines.forEach((ln, i) => parts.push('<text x="' + cx + '" y="' + (cy + (i - (lines.length - 1) / 2) * 14 + 4) + '" text-anchor="middle" font-size="' + (r.type === "ramp" ? 12 : 11.5) + '" font-weight="' + (i === 0 ? 700 : 500) + '" fill="#162436" font-family="system-ui, sans-serif">' + esc(ln) + '</text>'));
+    }
+  });
+  // dimension lines: overall width (horizontal, bottom) and overall depth (vertical, left)
+  const dimY = Y(maxY) + 26, dimX = X(0) - 28;
+  parts.push('<g stroke="#162436" stroke-width="1.5"><line x1="' + X(0) + '" y1="' + dimY + '" x2="' + X(maxX) + '" y2="' + dimY + '"/><line x1="' + X(0) + '" y1="' + (dimY - 6) + '" x2="' + X(0) + '" y2="' + (dimY + 6) + '"/><line x1="' + X(maxX) + '" y1="' + (dimY - 6) + '" x2="' + X(maxX) + '" y2="' + (dimY + 6) + '"/>');
+  parts.push('<line x1="' + dimX + '" y1="' + Y(0) + '" x2="' + dimX + '" y2="' + Y(maxY) + '"/><line x1="' + (dimX - 6) + '" y1="' + Y(0) + '" x2="' + (dimX + 6) + '" y2="' + Y(0) + '"/><line x1="' + (dimX - 6) + '" y1="' + Y(maxY) + '" x2="' + (dimX + 6) + '" y2="' + Y(maxY) + '"/></g>');
+  parts.push('<text id="dimH" x="' + X(maxX / 2) + '" y="' + (dimY + 18) + '" text-anchor="middle" font-size="13" font-weight="700" fill="#162436" font-family="system-ui, sans-serif">' + fmtFtIn(maxX) + ' wide</text>');
+  parts.push('<text id="dimV" transform="translate(' + (dimX - 10) + ' ' + Y(maxY / 2) + ') rotate(-90)" text-anchor="middle" font-size="13" font-weight="700" fill="#162436" font-family="system-ui, sans-serif">' + fmtFtIn(maxY) + ' deep</text>');
+  // title block
+  parts.push('<g><rect x="8" y="8" width="300" height="46" rx="6" fill="#fff" stroke="#B9AF9E"/><text x="18" y="27" font-size="14" font-weight="800" fill="#162436" font-family="system-ui, sans-serif">' + esc(layoutName(c.chosen)) + ' · slope 1:' + c.ratio + '</text><text x="18" y="45" font-size="12" fill="#3E4C5E" font-family="system-ui, sans-serif">Rise ' + c.rise + '″ · ramp run ' + fmtFtIn(c.runIn) + ' · ' + CITY[state.city].name + '</text></g>');
+  parts.push('<text x="' + (W - 10) + '" y="' + (H - 8) + '" text-anchor="end" font-size="11" fill="#3E4C5E" font-family="system-ui, sans-serif">Plan view · planning diagram, not to scale for construction</text>');
+  svg.innerHTML = '<title id="diagramTitle">Ramp blueprint diagram</title><desc id="diagramDesc">' + esc(layoutName(c.chosen) + ' ramp for a ' + c.rise + ' inch rise at 1:' + c.ratio + '. Total ramp run ' + fmtFtIn(c.runIn) + '. Footprint about ' + fmtFtIn(c.footL) + ' by ' + fmtFtIn(c.footW) + '.') + '</desc>' + parts.join("");
+  svg.dataset.layout = c.chosen;
+  svg.dataset.shapes = String(rects.length);
+  // Footprint uses bounding box of drawing for consistency
+  c.drawnL = maxX; c.drawnW = maxY;
+  $("#outFoot").innerHTML = fmtFtIn(maxX) + " × " + fmtFtIn(maxY) + "<small>about " + fmtFeet(maxX) + " × " + fmtFeet(maxY) + " (width × depth from the house) — measure this area in your yard or driveway</small>";
+}
+
+/* ---------- Inputs wiring ---------- */
+function setRise(v, source) {
+  v = Number(v);
+  if (!isFinite(v)) v = state.rise;
+  v = Math.min(72, Math.max(1, Math.round(v * 2) / 2));
+  state.rise = v;
+  if (source !== "range") $("#riseRange").value = v;
+  if (source !== "num") $("#riseNum").value = v;
+  $$(".chip[data-rise]").forEach(b => b.setAttribute("aria-pressed", String(Number(b.dataset.rise) === v)));
+  renderCalc();
+}
+$("#riseRange").addEventListener("input", e => setRise(e.target.value, "range"));
+$("#riseNum").addEventListener("input", e => { if (e.target.value !== "") setRise(e.target.value, "num"); });
+$("#riseNum").addEventListener("change", e => setRise(e.target.value));
+$$(".chip[data-rise]").forEach(b => b.addEventListener("click", () => setRise(b.dataset.rise)));
+$$('input[name="slope"]').forEach(r => r.addEventListener("change", e => { state.slope = Number(e.target.value); renderCalc(); }));
+$$('input[name="layout"]').forEach(r => r.addEventListener("change", e => { state.layout = e.target.value; renderCalc(); }));
+$$('input[name="city"]').forEach(r => r.addEventListener("change", e => { setCity(e.target.value); }));
+function setCity(city, fromFunding) {
+  state.city = city;
+  $$('input[name="city"]').forEach(r => r.checked = r.value === city);
+  $$('input[name="fcity"]').forEach(r => r.checked = r.value === city);
+  if (!fromFunding) $("#qCity").value = city;
+  fund.fcity = city;
+  renderCalc();
+  renderFunding();
+  renderPermits();
+}
+// restore saved state into controls
+$("#riseRange").value = state.rise; $("#riseNum").value = state.rise;
+$$('input[name="slope"]').forEach(r => r.checked = Number(r.value) === Number(state.slope));
+$$('input[name="layout"]').forEach(r => r.checked = r.value === state.layout);
+$$('input[name="city"]').forEach(r => r.checked = r.value === state.city);
+$$(".chip[data-rise]").forEach(b => b.setAttribute("aria-pressed", String(Number(b.dataset.rise) === Number(state.rise))));
+
+/* ---------- Costs ---------- */
+const MATERIALS = [
+  { id: "wood", name: "Pressure-Treated Wood", low: 100, high: 250, tag: "Lowest upfront cost",
+    pros: ["Usually the least expensive permanent option", "Can be built on site to fit odd porches", "Easy to repair or modify later"],
+    cons: ["New Mexico sun and dry air can dry out and crack wood; needs sealing or staining every few years", "Keep drainage clear so monsoon runoff doesn't sit at posts and footings", "Can feel less solid as it ages"] },
+  { id: "aluminum", name: "Modular Aluminum", low: 130, high: 225, tag: "No rust · relocatable",
+    pros: ["Doesn't rust; good for intense desert UV", "Modular sections install quickly", "Can be taken apart and moved or reused (helpful for renters or temporary needs)", "Often available with slip-resistant decking"],
+    cons: ["Usually costs more than basic wood up front", "Metal surfaces can get hot in direct summer sun", "Layout depends on standard module sizes"] },
+  { id: "concrete", name: "Poured Concrete", low: 200, high: 250, tag: "Permanent · long life",
+    pros: ["Very durable and solid underfoot", "Low maintenance", "Can add permanent value for aging-in-place buyers"],
+    cons: ["Highest typical cost and longest build", "Hard to remove or change if needs change", "Needs proper slope for monsoon drainage and a slip-resistant finish"] }
+];
+function renderCosts(c) {
+  const lenFt = c.runIn / 12;
+  const sel = state.material;
+  $("#materials").innerHTML = MATERIALS.map(m => {
+    const lo = m.low * lenFt, hi = m.high * lenFt;
+    return '<article class="card mat' + (sel === m.id ? " selected" : "") + '" data-mat="' + m.id + '"><span class="tag">' + m.tag + '</span><h3>' + m.name + '</h3>' +
+      '<div class="price" data-low="' + Math.round(lo) + '" data-high="' + Math.round(hi) + '">' + money(lo) + ' – ' + money(hi) + '</div>' +
+      '<div class="small muted">Planning range for ' + lenFt.toFixed(1) + ' ft of ramp at about $' + m.low + '–$' + m.high + ' per linear ft installed. Landings, rails, permits and site work may add cost.</div>' +
+      '<h4 style="margin:6px 0 0">Pros in New Mexico</h4><ul class="pros">' + m.pros.map(p => "<li>" + p + "</li>").join("") + '</ul>' +
+      '<h4 style="margin:6px 0 0">Watch-outs</h4><ul class="cons">' + m.cons.map(p => "<li>" + p + "</li>").join("") + '</ul>' +
+      '<button type="button" class="btn btn-outline btn-sm no-print" data-pick="' + m.id + '" aria-pressed="' + (sel === m.id) + '">' + (sel === m.id ? "✓ Preferred material" : "Use as preferred material") + '</button></article>';
+  }).join("");
+  $$("#materials [data-pick]").forEach(b => b.addEventListener("click", () => { state.material = state.material === b.dataset.pick ? "none" : b.dataset.pick; $("#specMaterial").value = state.material; renderCosts(lastCalc); renderSpec(); store.set("nmramp.calc", state); }));
+  const city = CITY[state.city];
+  $("#benchmarks").innerHTML = '<strong>Published benchmarks for context (not quotes):</strong><ul style="margin:.4em 0 0; padding-left:1.2em">' +
+    '<li>homeyou lists a typical wheelchair ramp range of <strong>' + city.bench + '</strong> in ' + city.name + ' (<a href="' + city.benchUrl + '" target="_blank" rel="noopener">homeyou ' + city.name + ' cost page</a>).</li>' +
+    '<li>Contractor+ estimates an average of about <strong>$5,420</strong> for a 20 ft handicap ramp in Albuquerque, about <strong>$271 per linear ft</strong>, with a typical range of about $3,794–$7,588 (<a href="' + LINKS.contractorPlus + '" target="_blank" rel="noopener">Contractor+ Albuquerque</a>).</li>' +
+    '<li>Per-foot material ranges above are national installed figures (HomeGuide, as summarized by <a href="' + LINKS.materialGuide + '" target="_blank" rel="noopener">AgeWell Home, read Dec 2026</a>): wood $100–$250, aluminum $130–$225, concrete $200–$250 per linear ft.</li></ul>' +
+    '<p class="small muted" style="margin:.6em 0 0">Your actual price depends on site conditions, landings, rails, permits and the installer. Get at least two written, itemized estimates — VA HISA applications, for example, ask for a written itemized estimate.</p>';
+}
+
+/* ---------- Funding finder ---------- */
+const fund = Object.assign({ vet: "unsure", who: [], fcity: state.city }, store.get("nmramp.fund", {}));
+fund.fcity = state.city;
+function programData() {
+  const city = fund.fcity, who = fund.who;
+  const seniorOrDis = who.includes("senior") || who.includes("medicaid");
+  const list = [];
+  list.push({ id: "nmramp", title: "New Mexico Ramp Project (free ramps)",
+    body: "Volunteer 501(c)(3) nonprofit that builds <strong>free wooden ramps</strong> for older adults and people with mobility challenges — no cost to the household. Sandoval County (Rio Rancho) and Doña Ana County (Las Cruces) are both in its service area. Request a ramp online or ask a local health provider or agency to refer you.",
+    links: [["Request a ramp", LINKS.nmrampRequest], ["NM Ramp Project home", LINKS.nmramp], ["Contact", LINKS.nmrampContact]],
+    status: seniorOrDis || fund.vet !== "no" ? "first" : "maybe" });
+  const vetYes = fund.vet === "yes", vetUnsure = fund.vet === "unsure";
+  list.push({ id: "hisa", title: "VA HISA — Home Improvements & Structural Alterations",
+    body: "Lifetime VA benefit for <strong>medically necessary</strong> changes to a primary residence, including <strong>permanent ramping</strong> to allow entrance to or exit from the home. Needs a VA physician's prescription, VA Form 10-0103, an itemized estimate and a color photo of the area. VA notes portable ramps, porch lifts and stair glides are among excluded items.",
+    links: [["VA HISA program page", LINKS.hisa], ["VA Form 10-0103", LINKS.hisaForm]],
+    status: vetYes ? "first" : vetUnsure ? "maybe" : "no" });
+  list.push({ id: "sah", title: "VA SAH / SHA Disability Housing Grants",
+    body: "Housing grants for veterans and service members with certain <strong>service-connected disabilities</strong> to buy, build or change a permanent home — which can include installing ramps or widening doorways. Temporary Residence Adaptation (TRA) grants can help when living temporarily in a family member's home.",
+    links: [["VA disability housing grants", LINKS.sah]],
+    status: vetYes ? "first" : vetUnsure ? "maybe" : "no" });
+  if (city === "lascruces") {
+    list.push({ id: "lcrehab", title: "City of Las Cruces Home Rehabilitation Program",
+      body: "Helps low- and moderate-income Las Cruces families. Includes a <strong>Mobile Home Ramp Installation Program</strong> for residents who live in a mobile home and have a qualifying disability, and zero-interest forgivable loans for owner-occupants for health and safety repairs. Income must be at or below 80% of area median income.",
+      links: [["City Home Rehabilitation page", LINKS.lcRehab]],
+      status: who.includes("mobile") || who.includes("lowincome") || seniorOrDis ? "first" : "maybe" });
+  } else {
+    list.push({ id: "rrnote", title: "Rio Rancho: start with NM Ramp Project &amp; ADRC",
+      body: "We did not find a city-run ramp installation program for Rio Rancho. Rio Rancho households can request a free ramp from the New Mexico Ramp Project (Sandoval County is served) and ask the ALTSD Aging &amp; Disability Resource Center about other senior or disability home-safety help.",
+      links: [["NM Ramp Project", LINKS.nmramp], ["ALTSD", LINKS.altsd]],
+      status: "maybe" });
+  }
+  list.push({ id: "adrc", title: "NM Aging &amp; Long-Term Services Department (ALTSD)",
+    body: "State department serving older adults, adults with disabilities and caregivers. Its Aging &amp; Disability Resource Center (ADRC) can point families to local help. Phone listed on the ALTSD site: 800-432-2080.",
+    links: [["ALTSD official site", LINKS.altsd]],
+    status: seniorOrDis ? "first" : "maybe" });
+  if (who.includes("medicaid")) {
+    list.push({ id: "medicaid", title: "NM Medicaid — Turquoise Care",
+      body: "If someone is on Medicaid, ask their Turquoise Care health plan care coordinator whether any home-safety or environmental modification benefit applies to their plan. Coverage depends on the member's benefits.",
+      links: [["Turquoise Care (NM Health Care Authority)", LINKS.medicaid]],
+      status: "maybe" });
+  }
+  return list;
+}
+function renderFunding() {
+  const list = programData();
+  const label = { first: "Call first", maybe: "Worth checking", no: "For veterans" };
+  $("#programs").innerHTML = list.map(p => '<article class="program ' + (p.status === "first" ? "call-first" : p.status === "maybe" ? "maybe" : "dim") + '" data-program="' + p.id + '" data-status="' + p.status + '"><span class="badge ' + p.status + '">' + label[p.status] + '</span><h3>' + p.title + '</h3><p>' + p.body + '</p><div class="links">' + p.links.map(l => '<a href="' + l[1] + '" target="_blank" rel="noopener">' + l[0] + ' ↗</a>').join("") + '</div></article>').join("");
+  const first = list.filter(p => p.status === "first").map(p => p.title.replace(/&amp;/g, "&"));
+  $("#fundSummary").innerHTML = '<strong>Suggested first calls in ' + CITY[fund.fcity].name + ':</strong>' + (first.length ? esc(first.join(" · ")) : "New Mexico Ramp Project and ALTSD.") + '<br><span class="small">Programs decide eligibility themselves. Calling early can save paying out of pocket.</span>';
+  store.set("nmramp.fund", fund);
+}
+$$('input[name="vet"]').forEach(r => { r.checked = r.value === fund.vet; r.addEventListener("change", e => { fund.vet = e.target.value; renderFunding(); }); });
+$$('input[name="who"]').forEach(c => { c.checked = fund.who.includes(c.value); c.addEventListener("change", () => { fund.who = $$('input[name="who"]:checked').map(x => x.value); renderFunding(); }); });
+$$('input[name="fcity"]').forEach(r => { r.checked = r.value === state.city; r.addEventListener("change", e => { fund.fcity = e.target.value; setCity(e.target.value, true); }); });
+
+function renderPermits() {
+  const rr = state.city === "riorancho";
+  const items = rr ? [
+    ["City of Rio Rancho Building Division", LINKS.rrBuilding, "Issues building permits and inspections inside the city. The city notes permits are required when a structure is erected, constructed, enlarged or altered."],
+    ["City of Rio Rancho Planning &amp; Zoning", LINKS.rrPlanning, "Residential plan review and zoning questions, including setbacks that can affect where an exterior ramp goes."],
+    ["Sandoval County Planning &amp; Zoning", LINKS.sandoval, "For homes outside Rio Rancho city limits: the county checks zoning and floodplain compliance before state (CID) permits."],
+    ["NM Construction Industries Division (CID)", LINKS.cid, "State agency that licenses contractors and handles permits where a city or county does not."]
+  ] : [
+    ["City of Las Cruces remodeling &amp; construction permits", LINKS.lcPermits, "Starting point for building permits inside Las Cruces (phone listed: (575) 541-2000)."],
+    ["Doña Ana County Building Services", LINKS.donaana, "Permitting, plan review and inspections for unincorporated Doña Ana County, including zoning and setbacks."],
+    ["NM Construction Industries Division (CID)", LINKS.cid, "State agency that licenses contractors; Las Cruces office at 505 South Main Street."],
+    ["City of Las Cruces Home Rehabilitation", LINKS.lcRehab, "Home repair and Mobile Home Ramp Installation Program for eligible households."]
+  ];
+  $("#permits").innerHTML = '<h3>Permit &amp; setback checkpoint — ' + CITY[state.city].name + ' (' + CITY[state.city].county + ')</h3><p>Ask the permit office whether your ramp needs a permit, and check HOA rules and property setbacks before building. Ask any installer for their NM contractor license number.</p><div class="grid-2">' + items.map(i => '<div class="result"><dt><a href="' + i[1] + '" target="_blank" rel="noopener">' + i[0] + ' ↗</a></dt><dd style="font-size:calc(.95rem * var(--scale)); font-weight:500">' + i[2] + '</dd></div>').join("") + '</div>';
+}
+
+/* ---------- Zillow checklist ---------- */
+const CHECKS = [
+  { g: "Entry & porch", items: [
+    ["step", "Front entry step height measured", "Measure ground to threshold. Use it in the calculator above to see the ramp length."],
+    ["porch", "Porch or landing depth at the door", "A top landing of about 60″ × 60″ is the usual goal for a door swing and wheelchair turning."],
+    ["garage", "Garage or side entry step height", "A garage or side door is sometimes level or has a smaller rise — a shorter ramp."],
+    ["yard", "Yard / walkway space for the ramp footprint", "Compare with the footprint from the calculator."],
+    ["grade", "Walkway and driveway slope and drainage", "Look for steep slopes, cracked slabs, and where monsoon water drains."] ] },
+  { g: "Doors & hallways", items: [
+    ["extdoor", "Exterior door clear width", "Goal: at least 32″ clear when open; 36″ doors are common."],
+    ["intdoor", "Interior doorway clear widths", "Bedroom and bathroom doors matter most."],
+    ["thresholds", "Raised thresholds at doors", "Note any lip over ½ inch."],
+    ["hall", "Hallway width and turning space", "Check space to turn a wheelchair near bedroom and bathroom doors."] ] },
+  { g: "Bathroom & bedroom", items: [
+    ["shower", "Zero-threshold / roll-in shower potential", "Tub-only bathrooms are harder to adapt."],
+    ["grabbars", "Grab-bar blocking or stud framing", "Ask whether walls are reinforced; otherwise blocking can be added."],
+    ["toilet", "Space beside and in front of the toilet", "Room for transfers and grab bars."],
+    ["bed", "Step-free route to a main-floor bedroom", "Best if a bedroom and full bath are on the entry level."] ] },
+  { g: "Rules & approvals", items: [
+    ["hoa", "HOA rules for exterior ramps", "Ask for written HOA architectural guidelines before making an offer."],
+    ["setback", "City / county setback for exterior ramps", "Check with the local planning or permit office."],
+    ["permit", "Permit history for existing ramps or decks", "Ask whether existing work was permitted."],
+    ["light", "Lighting at entry, steps and walkway", "Good lighting helps prevent falls."] ] }
+];
+const tour = Object.assign({ checked: {}, concern: {}, address: "", date: "", notes: "" }, store.get("nmramp.tour", {}));
+function renderChecklist() {
+  let html = "";
+  CHECKS.forEach(grp => {
+    html += '<h3 class="group-title">' + grp.g + '</h3>';
+    grp.items.forEach(([id, label, hint]) => {
+      html += '<div class="check-item"><input type="checkbox" id="ck_' + id + '" data-ck="' + id + '"' + (tour.checked[id] ? " checked" : "") + '><label for="ck_' + id + '">' + label + '<span>' + hint + '</span></label>' +
+        '<label class="small" style="margin-left:auto; white-space:nowrap; display:flex; gap:6px; align-items:center; font-weight:600"><input type="checkbox" data-concern="' + id + '" aria-label="Flag a concern: ' + esc(label) + '"' + (tour.concern[id] ? " checked" : "") + ' style="width:22px;height:22px"> Concern</label></div>';
+    });
+  });
+  $("#checklist").innerHTML = html;
+  $$("#checklist [data-ck]").forEach(c => c.addEventListener("change", () => { tour.checked[c.dataset.ck] = c.checked; saveTour(); }));
+  $$("#checklist [data-concern]").forEach(c => c.addEventListener("change", () => { tour.concern[c.dataset.concern] = c.checked; saveTour(); }));
+  updateScore();
+}
+function allItems() { return CHECKS.flatMap(g => g.items); }
+function updateScore() {
+  const items = allItems();
+  const done = items.filter(([id]) => tour.checked[id]).length;
+  const concerns = items.filter(([id]) => tour.concern[id]).length;
+  $("#scoreText").textContent = done + " of " + items.length + " checked";
+  $("#scoreBar").style.width = (done / items.length * 100) + "%";
+  $("#concernText").textContent = concerns + " concern" + (concerns === 1 ? "" : "s") + " flagged";
+  $("#scoreNote").textContent = done === 0 ? "Tick items as you check them during the tour." : (concerns ? "Review flagged concerns with your agent, inspector, or a ramp installer." : "No concerns flagged so far.");
+  $("#tourPrintMeta").textContent = "Tour Scorecard — " + (tour.address || "Home: ____________") + (tour.date ? " · " + tour.date : "") + " · " + CITY[state.city].name + " area";
+}
+function saveTour() { store.set("nmramp.tour", tour); updateScore(); }
+$("#tourAddress").value = tour.address; $("#tourDate").value = tour.date; $("#tourNotes").value = tour.notes;
+$("#tourAddress").addEventListener("input", e => { tour.address = e.target.value; saveTour(); });
+$("#tourDate").addEventListener("input", e => { tour.date = e.target.value; saveTour(); });
+$("#tourNotes").addEventListener("input", e => { tour.notes = e.target.value; saveTour(); });
+function scorecardText() {
+  const items = allItems();
+  const lines = ["HOME TOUR ACCESS SCORECARD — " + CITY[state.city].name + ", NM area", "Home: " + (tour.address || "(not entered)") + (tour.date ? " | Tour date: " + tour.date : ""), ""];
+  CHECKS.forEach(g => { lines.push(g.g.toUpperCase()); g.items.forEach(([id, label]) => lines.push("[" + (tour.checked[id] ? "x" : " ") + "] " + label + (tour.concern[id] ? "  ** CONCERN **" : ""))); lines.push(""); });
+  lines.push("Checked: " + items.filter(([id]) => tour.checked[id]).length + " of " + items.length + " | Concerns: " + items.filter(([id]) => tour.concern[id]).length);
+  if (tour.notes) lines.push("Notes: " + tour.notes);
+  return lines.join("\n");
+}
+async function copyText(text, statusEl, okMsg) {
+  try { await navigator.clipboard.writeText(text); statusEl.textContent = okMsg; }
+  catch (e) {
+    const ta = document.createElement("textarea"); ta.value = text; ta.setAttribute("aria-hidden", "true"); ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select();
+    let ok = false; try { ok = document.execCommand("copy"); } catch (e2) { ok = false; }
+    ta.remove();
+    statusEl.textContent = ok ? okMsg : "Copying was blocked by the browser. Select the text and copy it manually.";
+  }
+}
+$("#copyScore").addEventListener("click", () => copyText(scorecardText(), $("#scoreStatus"), "Tour scorecard copied."));
+$("#resetScore").addEventListener("click", () => { tour.checked = {}; tour.concern = {}; tour.address = ""; tour.date = ""; tour.notes = ""; $("#tourAddress").value = ""; $("#tourDate").value = ""; $("#tourNotes").value = ""; saveTour(); renderChecklist(); $("#scoreStatus").textContent = "Checklist cleared."; });
+$("#printScore").addEventListener("click", () => window.print());
+
+/* ---------- Spec sheet ---------- */
+const MAT_NAMES = { none: "No preference yet — please quote options", wood: "Pressure-treated wood", aluminum: "Modular aluminum", concrete: "Poured concrete" };
+const TIME_NAMES = { asap: "As soon as possible (urgent / discharge)", month: "Within 1 month", quarter: "Within 1–3 months", planning: "Planning / comparing homes" };
+function specText() {
+  const c = lastCalc || compute(state.rise, state.slope, state.layout);
+  const lenFt = c.runIn / 12;
+  const lines = [
+    "WHEELCHAIR RAMP PROJECT SPEC SHEET (planning aid)",
+    "Location: " + CITY[state.city].name + ", NM (" + CITY[state.city].county + ")",
+    "",
+    "MEASUREMENTS & LAYOUT",
+    "- Total vertical rise: " + state.rise + " in",
+    "- Slope standard: 1:" + c.ratio + " (" + (c.ratio === 12 ? "ADA recommended" : c.ratio === 14 ? "gentle / power chair" : "assisted, steeper than ADA") + ")",
+    "- Total sloped ramp run: " + fmtFtIn(c.runIn) + " (" + lenFt.toFixed(1) + " ft)",
+    "- Layout: " + layoutName(c.chosen) + (state.layout === "auto" ? " (auto-recommended)" : ""),
+    "- Ramp runs (max 30 in rise each): " + c.nRuns,
+    "- Intermediate rest landings required (rise over 30 in): " + c.restLandings,
+    "- Turn landings in this layout: " + c.turnLandings + (c.chosen !== "straight" && c.restLandings ? " (combined with a rest landing)" : ""),
+    "- Top door landing and bottom landing: 60x60 in each",
+    "- Approx. footprint: " + fmtFtIn(c.drawnL || c.footL) + " wide x " + fmtFtIn(c.drawnW || c.footW) + " deep",
+    "- Handrails: " + (c.railsRequired ? "both sides, approx. " + c.railLfEach.toFixed(1) + " linear ft each incl. extensions" : "not required by ADA (rise 6 in or less)"),
+    "- Edge protection: 2 in minimum curbs or equivalent on open sides",
+    "",
+    "PREFERENCES",
+    "- Material: " + MAT_NAMES[state.material],
+    "- Timeline: " + TIME_NAMES[state.timeline],
+    "",
+    "PLANNING COST RANGES (published per-ft guides x ramp length; not quotes)"
+  ];
+  MATERIALS.forEach(m => lines.push("- " + m.name + ": " + money(m.low * lenFt) + " - " + money(m.high * lenFt)));
+  lines.push("", "PLEASE INCLUDE IN YOUR ESTIMATE", "- Itemized labor, materials, landings, handrails, permits and inspections", "- NM contractor license number", "- Who pulls the permit (" + CITY[state.city].name + " or county)", "- Start date and timeline", "", "Before paying: ask about the free NM Ramp Project and, for veterans, VA HISA / SAH grants.");
+  return lines.join("\n");
+}
+function renderSpec() { if ($("#specText")) $("#specText").textContent = specText(); updateEmailLinks(); }
+$("#specMaterial").value = state.material; $("#specTimeline").value = state.timeline;
+$("#specMaterial").addEventListener("change", e => { state.material = e.target.value; renderCosts(lastCalc); renderSpec(); store.set("nmramp.calc", state); });
+$("#specTimeline").addEventListener("change", e => { state.timeline = e.target.value; renderSpec(); store.set("nmramp.calc", state); });
+$("#copySpec").addEventListener("click", () => copyText(specText(), $("#specStatus"), "Spec sheet copied."));
+function updateEmailLinks() {
+  if ($("#emailSpec")) $("#emailSpec").href = "mailto:?subject=" + encodeURIComponent("Ramp project spec sheet — " + CITY[state.city].name + ", NM") + "&body=" + encodeURIComponent(specText());
+  if ($("#emailBrief") && !$("#briefWrap").hidden) $("#emailBrief").href = "mailto:?subject=" + encodeURIComponent("Ramp quote request — " + $("#qCity").selectedOptions[0].text) + "&body=" + encodeURIComponent($("#briefText").textContent);
+}
+
+/* ---------- Quote form ---------- */
+$("#quoteForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const name = $("#qName").value.trim(), phone = $("#qPhone").value.trim(), email = $("#qEmail").value.trim(), zip = $("#qZip").value.trim();
+  let ok = true;
+  const setErr = (id, input, msg) => { $(id).textContent = msg; if (input) input.setAttribute("aria-invalid", msg ? "true" : "false"); if (msg) ok = false; };
+  setErr("#errName", $("#qName"), name ? "" : "Please enter your name.");
+  const emailOk = !email || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+  const phoneDigits = phone.replace(/\D/g, "");
+  let contactErr = "";
+  if (!phone && !email) contactErr = "Please enter a phone number or an email.";
+  else if (phone && (phoneDigits.length < 10 || phoneDigits.length > 11)) contactErr = "Please enter a valid 10-digit phone number.";
+  else if (!emailOk) contactErr = "Please enter a valid email address.";
+  setErr("#errContact", $("#qPhone"), contactErr);
+  $("#qEmail").setAttribute("aria-invalid", !emailOk ? "true" : "false");
+  setErr("#errZip", $("#qZip"), zip && !/^\d{5}(-\d{4})?$/.test(zip) ? "ZIP should be 5 digits (e.g., 87124)." : "");
+  setErr("#errConsent", null, $("#qConsent").checked ? "" : "Please confirm you understand this preview does not send your details.");
+  if (!ok) { $("#briefWrap").hidden = true; $("#quoteStatus").textContent = "Please fix the highlighted fields."; const firstBad = $('[aria-invalid="true"]') || (!$("#qConsent").checked ? $("#qConsent") : null); if (firstBad) firstBad.focus(); return; }
+  const cityName = $("#qCity").selectedOptions[0].text;
+  const brief = ["LOCAL RAMP QUOTE REQUEST BRIEF", "Name: " + name, "Phone: " + (phone || "—"), "Email: " + (email || "—"), "Best contact: " + $("#qContactPref").value, "City: " + cityName + (zip ? " " + zip : ""), "Notes: " + ($("#qNotes").value.trim() || "—"), "", specText()].join("\n");
+  $("#briefText").textContent = brief;
+  $("#briefWrap").hidden = false;
+  updateEmailLinks();
+  $("#quoteStatus").textContent = "Quote brief ready. Nothing was sent — copy it or email it to the installer you choose.";
+});
+$("#copyBrief").addEventListener("click", () => copyText($("#briefText").textContent, $("#quoteStatus"), "Quote brief copied."));
+
+/* ---------- Gear ---------- */
+const ICONS = {
+  threshold: '<svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="40" width="52" height="14" rx="2" fill="#D9D2C5" stroke="#4A4338" stroke-width="2"/><path d="M8 40 L30 22 H40 L56 40 Z" fill="#3E4C5E"/><path d="M30 22 V40 M40 22 V40" stroke="#F2C14E" stroke-width="2"/></svg>',
+  portable: '<svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M6 50 L44 20 H58 V50 Z" fill="#B9AF9E" stroke="#4A4338" stroke-width="2"/><path d="M30 20 V50" stroke="#fff" stroke-width="2" stroke-dasharray="3 3"/><path d="M46 20 V12 H56 V20" fill="none" stroke="#0F766E" stroke-width="3"/></svg>',
+  grabbar: '<svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="26" width="44" height="8" rx="4" fill="#C9CED6" stroke="#4A4338" stroke-width="2"/><rect x="10" y="22" width="8" height="18" rx="2" fill="#9AA3AF" stroke="#4A4338" stroke-width="2"/><rect x="46" y="22" width="8" height="18" rx="2" fill="#9AA3AF" stroke="#4A4338" stroke-width="2"/></svg>',
+  treads: '<svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 54 V42 H24 V30 H40 V18 H56 V54 Z" fill="#E8CDBB" stroke="#7A5236" stroke-width="2"/><path d="M10 42 H22 M26 30 H38 M42 18 H54" stroke="#162436" stroke-width="4" stroke-linecap="round"/></svg>'
+};
+function renderGear() {
+  $("#gearGrid").innerHTML = SHOP_CONFIG.items.map(it => {
+    const safe = /^https:\/\//.test(it.url || "");
+    return '<article class="card gear" data-gear="' + it.id + '">' + (ICONS[it.icon] || "") + '<h3>' + esc(it.name) + '</h3><p class="small">' + esc(it.why) + '</p>' +
+      (safe ? '<a class="btn btn-outline btn-sm" style="margin-top:auto; align-self:flex-start" href="' + esc(it.url) + '" target="_blank" rel="noopener sponsored">View on TikTok Shop</a>' : '<span class="soon">Link coming soon</span>') + '</article>';
+  }).join("");
+  const anyLinks = SHOP_CONFIG.items.some(it => /^https:\/\//.test(it.url || ""));
+  $("#shopNote").textContent = anyLinks ? (SHOP_CONFIG.disclosure || "Some gear links may go to TikTok Shop (" + SHOP_CONFIG.tiktokHandle + ").") : "Product links are not added yet. Gear ideas are listed for convenience; compare safety ratings, weight capacity and return policies before buying.";
+}
+
+/* ---------- Footer links ---------- */
+$("#footerLinks").innerHTML = [
+  ["New Mexico Ramp Project", LINKS.nmramp], ["VA HISA benefit", LINKS.hisa], ["VA SAH/SHA disability housing grants", LINKS.sah],
+  ["City of Las Cruces Home Rehabilitation", LINKS.lcRehab], ["City of Rio Rancho Building Division", LINKS.rrBuilding],
+  ["City of Las Cruces permits", LINKS.lcPermits], ["Sandoval County Planning & Zoning", LINKS.sandoval], ["Doña Ana County Building Services", LINKS.donaana],
+  ["NM Aging & Long-Term Services Department", LINKS.altsd], ["U.S. Access Board: ADA ramps guide", LINKS.adaGuide]
+].map(l => '<li><a href="' + l[1] + '" target="_blank" rel="noopener">' + l[0] + '</a></li>').join("");
+
+/* ---------- Print ---------- */
+function doPrint() { $("#printDate").textContent = new Date().toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" }); window.print(); }
+["#printTop", "#printSpec", "#printFooter"].forEach(s => $(s).addEventListener("click", doPrint));
+window.addEventListener("beforeprint", () => { $("#printDate").textContent = new Date().toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" }); });
+
+/* ---------- Init ---------- */
+renderChecklist();
+renderGear();
+setRise(state.rise);
+renderFunding();
+renderPermits();
+</script>
+</body>
+</html>
