@@ -386,6 +386,51 @@ footer.site a{color:#9FEFC6}
   .vw-bar, #directory{display:none!important}
   .notice{border:1px solid #999; background:#fff}
 }
+
+/* ===== ValueWorks Local follow-up pass ===== */
+.hp-field{position:absolute!important; left:-10000px!important; width:1px; height:1px; overflow:hidden}
+.msg{border-radius:12px; padding:12px 14px; margin-top:12px; border-left:6px solid var(--line-strong); background:var(--paper); font-weight:600}
+.msg:empty{display:none}
+.msg.ok{border-color:var(--sage); background:var(--sage-soft); color:#1B4D1E}
+.msg.warn{border-color:#8A5A00; background:#FFF6DD; color:#4A3A0A}
+.msg.err{border-color:#9B1C1C; background:#FFF1F1; color:#7A1515}
+.receipt{border:2px solid #0B5751; border-radius:14px; padding:14px 16px; margin-top:16px; background:#F4FBF7}
+.receipt h4{color:#0B5751}
+.passport{display:none}
+.pp-btn{background:#0A1018; color:#fff; border-color:#0A1018}
+.pp-btn:hover{background:#152332}
+@media print{
+  body.print-passport > *:not(main):not(#passport), body.print-passport main > *:not(#passport){display:none!important}
+  body.print-passport main{display:block!important}
+  body.print-passport #passport{display:block!important; color:#000; font-size:10pt; line-height:1.35; zoom:0.96}
+  body.print-receipt > *:not(main), body.print-receipt main > *:not(#quote), body.print-receipt #quote *:not(#receiptWrap):not(#receiptWrap *):not(:has(#receiptWrap)){display:none!important}
+  body.print-receipt #quote, body.print-receipt #receiptWrap{display:block!important; border:0; padding:0; margin:0}
+  body.print-receipt #quote .wrap, body.print-receipt #quote .grid-2, body.print-receipt #quote .quote-form-col{display:block!important; border:0; box-shadow:none; padding:0; margin:0}
+  body.print-receipt #receiptWrap{border:2px solid #0B5751; padding:14px 16px; background:#fff}
+  body.print-receipt #receiptWrap .cta-row{display:none!important}
+  .passport .pp-head{display:flex; justify-content:space-between; align-items:flex-end; border-bottom:3px solid #0B5751; padding-bottom:6px; margin-bottom:8px}
+  .passport .pp-brand{font-size:9pt; font-weight:700; color:#0B5751; letter-spacing:.03em; text-transform:uppercase}
+  .passport h1{font-size:20pt; margin:1px 0}
+  .passport .pp-sub{font-size:10pt; color:#333}
+  .passport .pp-meta{text-align:right; font-size:9pt; color:#333}
+  .passport h2{font-size:12pt; margin:0 0 6px; color:#0B5751}
+  .passport .pp-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:10px; break-inside:avoid}
+  .passport .pp-card{border:1px solid #999; border-radius:6px; padding:8px 10px}
+  .passport .pp-table{width:100%; border-collapse:collapse; font-size:9.5pt}
+  .passport .pp-table th{text-align:left; font-weight:600; padding:1.5px 6px 1.5px 0; width:58%; vertical-align:top; border-bottom:1px solid #ddd}
+  .passport .pp-table td{padding:1.5px 0; font-weight:700; vertical-align:top; border-bottom:1px solid #ddd}
+  .passport #ppDiagram svg{display:block; width:auto; max-width:100%; height:auto; max-height:1.7in; margin:0 auto}
+  .passport .pp-legend{display:flex; flex-wrap:wrap; gap:4px 12px; font-size:8.5pt; margin-top:4px}
+  .passport .pp-legend i{display:inline-block; width:10px; height:10px; border:1px solid #666; margin-right:4px; vertical-align:-1px}
+  .passport ul{margin:6px 0 0; padding:0; list-style:none}
+  .passport .pp-checks li{margin:2px 0; font-size:9pt}
+  .passport .box{display:inline-block; width:11px; height:11px; border:1.5px solid #333; margin-right:6px; vertical-align:-1px}
+  .passport .pp-res li{margin:2px 0; font-size:8.75pt}
+  .passport .pp-lines span{display:block; border-bottom:1px solid #999; height:15px}
+  .passport .pp-notice{border:1px solid #999; border-left:5px solid #0B5751; padding:5px 8px; font-size:8pt; margin-top:2px}
+  .passport .pp-foot{font-size:8pt; color:#333; margin-top:6px; text-align:center}
+}
+@media print{ body.print-passport .passport .pp-grid{margin-bottom:8px} body.print-passport .passport .pp-card{padding:6px 9px} body.print-passport .passport .pp-foot{margin-top:3px; font-size:7.5pt} body.print-passport .passport .pp-notice{line-height:1.3} }
 </style>
 <script type="application/ld+json">
 {
@@ -426,7 +471,7 @@ footer.site a{color:#9FEFC6}
 
 <div class="preview-bar" role="note"><div class="wrap"><strong>Free community preview.</strong> Independent planning tool for families, caregivers, veterans and homebuyers in Rio Rancho &amp; Las Cruces. Not a government agency, not affiliated with the VA, the City of Rio Rancho, the City of Las Cruces, or the New Mexico Ramp Project. Always confirm requirements with the official program or permit office.</div></div>
 
-<div class="vw-bar" role="note" aria-label="Built by ValueWorks, New Mexico"><div class="wrap"><span class="vw-mark" aria-hidden="true">VW</span><span>Built by <b>ValueWorks</b> · New Mexico</span><span class="vw-sep" aria-hidden="true">|</span><span>Free, independent home-access planning tool</span></div></div>
+<div class="vw-bar" role="note" aria-label="Built by ValueWorks Local, New Mexico"><div class="wrap"><span class="vw-mark" aria-hidden="true">VW</span><span>Built by <b>ValueWorks Local</b> · New Mexico</span><span class="vw-sep" aria-hidden="true">|</span><span>Free, independent home-access planning tool</span></div></div>
 
 <header class="site">
   <div class="wrap hdr">
@@ -468,6 +513,7 @@ footer.site a{color:#9FEFC6}
         <a class="btn btn-primary" href="#calculator">Start with the ramp calculator</a>
         <a class="btn btn-outline" href="#funding">Find free &amp; grant help</a>
         <button class="btn btn-outline" type="button" id="printTop">Print Project Spec &amp; Checklist</button>
+        <button class="btn pp-btn" type="button" id="passportHero">Print / Save Project Passport</button>
       </div>
       <ul class="trust">
         <li>ADA 1:12 planning math</li>
@@ -580,6 +626,7 @@ footer.site a{color:#9FEFC6}
         <div class="cta-row no-print">
           <a class="btn btn-primary btn-sm" href="#costs">See cost ranges ↓</a>
           <a class="btn btn-outline btn-sm" href="#quote">Build my project spec ↓</a>
+          <button class="btn pp-btn btn-sm" type="button" id="passportResults">Print / Save Project Passport</button>
         </div>
         <div class="notice" id="planningNotice" role="note"><strong class="nt">Planning Tool Notice</strong><p>Measurements, slope ratios, material estimates, and layout configurations generated by the NM Ramp &amp; Home Access Planner are <strong>preliminary planning estimates only</strong>. They do not constitute architectural design, structural engineering, local building code approval, or formal ADA/ANSI A117.1 accessibility compliance determinations. Final dimensions, landing clearances, footing depths, and municipal permits must be verified on-site by a licensed New Mexico contractor or design professional prior to construction.</p></div>
       </div>
@@ -696,6 +743,7 @@ footer.site a{color:#9FEFC6}
         <div class="cta-row no-print">
           <button type="button" class="btn btn-primary" id="copySpec">Copy spec sheet</button>
           <button type="button" class="btn btn-outline" id="printSpec">Print Project Spec &amp; Checklist</button>
+          <button class="btn pp-btn" type="button" id="passportSpec">Print / Save Project Passport</button>
           <a class="btn btn-outline" id="emailSpec" href="#">Email spec sheet</a>
         </div>
         <p class="status" id="specStatus" role="status" aria-live="polite"></p>
@@ -704,6 +752,7 @@ footer.site a{color:#9FEFC6}
         <h3>Request Local Contractor Quotes</h3>
         <div class="partner-slot"><strong>No contractor has agreed to partner yet.</strong> This preview does <strong>not</strong> send your information anywhere. It checks your entries and consent, then creates a Project Inquiry Brief on this device that you can copy or email to the installer you choose.</div>
         <form id="quoteForm" novalidate aria-label="Contractor inquiry form">
+          <div class="hp-field" aria-hidden="true"><label for="qWebsite">Leave this field empty</label><input type="text" id="qWebsite" name="website" tabindex="-1" autocomplete="off"></div>
           <div class="form-grid">
             <div class="field full"><span id="inqSummaryLabel" style="display:block; font-weight:700; margin-bottom:4px">1. Project summary <span class="muted" style="font-weight:500">(filled in from the calculator)</span></span>
               <div class="summary-box" id="inqSummary" role="status" aria-live="polite" aria-labelledby="inqSummaryLabel"></div></div>
@@ -736,8 +785,17 @@ footer.site a{color:#9FEFC6}
             <a class="btn btn-outline" id="emailBrief" href="#">Email inquiry brief</a>
           </div>
         </div>
-        <p class="status" id="quoteStatus" role="status" aria-live="polite"></p>
-        <div class="notice"><strong class="nt">How contractor matching works</strong><p>Contractors listed in our directory are independent businesses compiled from publicly available New Mexico Construction Industries Division (NM CID) records and public business listings. Unless explicitly marked as an &ldquo;Active Verified Partner,&rdquo; listed contractors have not endorsed this tool and are not affiliated with ValueWorks. When you submit an inquiry, we share your project summary only with the contractor(s) you select or request to be matched with. We may receive a referral or marketing fee from participating partner contractors at no additional cost to you.</p></div>
+        <p class="status msg" id="quoteStatus" role="status" aria-live="polite"></p>
+        <div id="receiptWrap" class="receipt" hidden>
+          <h4 style="margin-top:18px">Consent Receipt</h4>
+          <pre class="spec" id="receiptText" aria-label="Consent receipt"></pre>
+          <div class="cta-row no-print">
+            <button type="button" class="btn btn-outline" id="copyReceipt">Copy consent receipt</button>
+            <button type="button" class="btn btn-outline" id="printReceipt">Print / Save consent receipt</button>
+          </div>
+        </div>
+
+        <div class="notice"><strong class="nt">How contractor matching works</strong><p>Contractors listed in our directory are independent businesses compiled from publicly available New Mexico Construction Industries Division (NM CID) records and public business listings. Unless explicitly marked as an &ldquo;Active Verified Partner,&rdquo; listed contractors have not endorsed this tool and are not affiliated with ValueWorks Local. When you submit an inquiry, we share your project summary only with the contractor(s) you select or request to be matched with. ValueWorks Local may receive a referral or marketing fee from participating partner contractors.</p></div>
       </div>
     </div>
     <div class="notice" id="planningNoticeQuote" role="note" style="margin-top:20px"><strong class="nt">Planning Tool Notice</strong><p>Measurements, slope ratios, material estimates, and layout configurations generated by the NM Ramp &amp; Home Access Planner are preliminary planning estimates only. They do not constitute architectural design, structural engineering, local building code approval, or formal ADA/ANSI A117.1 accessibility compliance determinations. Final dimensions, landing clearances, footing depths, and municipal permits must be verified on-site by a licensed New Mexico contractor or design professional prior to construction.</p></div>
@@ -760,7 +818,7 @@ footer.site a{color:#9FEFC6}
           <div><dt>Based in</dt><dd>Las Cruces, NM</dd></div>
           <div><dt>Services listed on its public site</dt><dd>ADA/VA ramps (steel and wood decking), stairs and handrails, ADA bathrooms, grab bars, Hoyer and stair lifts</dd></div>
           <div><dt>Phone (public)</dt><dd><a href="tel:+15756408472">(575) 640-8472</a></dd></div>
-          <div><dt>License</dt><dd>Check status on the NM license lookup before hiring</dd></div>
+          <div><dt>License</dt><dd>Status: Unverified (manual NM RLD lookup required)</dd></div>
         </dl>
         <div class="dir-links"><a href="https://www.zippconstruction.com/" target="_blank" rel="noopener noreferrer">Company website</a><a href="https://public.psiexams.com/" target="_blank" rel="noopener noreferrer">NM license lookup</a></div>
       </article>
@@ -771,7 +829,7 @@ footer.site a{color:#9FEFC6}
           <div><dt>Based in</dt><dd>Albuquerque, NM</dd></div>
           <div><dt>Services listed on its public site</dt><dd>Custom-built wheelchair ramps, aging-in-place and barrier-free remodeling, bath conversions, widened doorways, stair modification</dd></div>
           <div><dt>Phone (public)</dt><dd><a href="tel:+15053419060">505.341.9060</a></dd></div>
-          <div><dt>License</dt><dd>Check status on the NM license lookup before hiring</dd></div>
+          <div><dt>License</dt><dd>Company website lists "New Mexico GB98 License #382007" (self-reported). Status: Unverified — manual NM RLD lookup required.</dd></div>
         </dl>
         <div class="dir-links"><a href="https://homemodsw.com/" target="_blank" rel="noopener noreferrer">Company website</a><a href="https://public.psiexams.com/" target="_blank" rel="noopener noreferrer">NM license lookup</a></div>
       </article>
@@ -782,12 +840,12 @@ footer.site a{color:#9FEFC6}
           <div><dt>Based in</dt><dd>Rio Rancho, NM</dd></div>
           <div><dt>Services listed on its public site</dt><dd>Accessible outdoor spaces (ADA-guided) for wheelchair and walker users; landscaping, concrete, hardscaping</dd></div>
           <div><dt>Phone (public)</dt><dd><a href="tel:+15055895526">505-589-5526</a></dd></div>
-          <div><dt>License</dt><dd>Check status on the NM license lookup before hiring</dd></div>
+          <div><dt>License</dt><dd>Status: Unverified (manual NM RLD lookup required)</dd></div>
         </dl>
         <div class="dir-links"><a href="https://www.accessabilitynm.com/" target="_blank" rel="noopener noreferrer">Company website</a><a href="https://public.psiexams.com/" target="_blank" rel="noopener noreferrer">NM license lookup</a></div>
       </article>
     </div>
-    <div class="notice dir-note" id="referral-disclosure"><strong class="nt">Referral &amp; Directory Disclosure</strong><p>Contractors listed in our directory are independent businesses compiled from publicly available New Mexico Construction Industries Division (NM CID) records and public business listings. Unless explicitly marked as an &ldquo;Active Verified Partner,&rdquo; listed contractors have not endorsed this tool and are not affiliated with ValueWorks. When you submit an inquiry, we share your project summary only with the contractor(s) you select or request to be matched with. We may receive a referral or marketing fee from participating partner contractors at no additional cost to you. Always confirm a contractor&rsquo;s current license, insurance, and references yourself through the <a href="https://public.psiexams.com/" target="_blank" rel="noopener noreferrer">New Mexico Regulation &amp; Licensing Department license lookup</a> and the <a href="https://www.rld.nm.gov/construction-industries/" target="_blank" rel="noopener noreferrer">NM Construction Industries Division</a>.</p></div>
+    <div class="notice dir-note" id="referral-disclosure"><strong class="nt">Referral &amp; Directory Disclosure</strong><p>Contractors listed in our directory are independent businesses compiled from publicly available New Mexico Construction Industries Division (NM CID) records and public business listings. Unless explicitly marked as an &ldquo;Active Verified Partner,&rdquo; listed contractors have not endorsed this tool and are not affiliated with ValueWorks Local. When you submit an inquiry, we share your project summary only with the contractor(s) you select or request to be matched with. ValueWorks Local may receive a referral or marketing fee from participating partner contractors. Always confirm a contractor&rsquo;s current license, insurance, and references yourself through the <a href="https://public.psiexams.com/" target="_blank" rel="noopener noreferrer">New Mexico Regulation &amp; Licensing Department license lookup</a> and the <a href="https://www.rld.nm.gov/construction-industries/" target="_blank" rel="noopener noreferrer">NM Construction Industries Division</a>.</p></div>
     <p class="small muted" style="margin-top:10px">Own one of these businesses? Contact <a href="mailto:stevenamador229@gmail.com">stevenamador229&#64;gmail.com</a> to claim, correct, or remove your listing.</p>
   </div>
 </section>
@@ -832,6 +890,54 @@ footer.site a{color:#9FEFC6}
     <details class="faq"><summary>How do I measure the rise?</summary><p>Use a tape measure held straight up from the ground or landing at the bottom of the steps to the top of the door threshold. If the ground slopes, measure at the highest point the ramp must reach and tell your installer about the slope.</p></details>
   </div>
 </section>
+<!-- ===================== PROJECT PASSPORT (print only) ===================== -->
+<section id="passport" class="passport" aria-label="Project Passport">
+  <div class="pp-head">
+    <div><div class="pp-brand">Built by ValueWorks Local · New Mexico</div><h1>Ramp Project Passport</h1><div class="pp-sub">NM Ramp &amp; Home Access Planner · Homeowner blueprint &amp; planning sheet</div></div>
+    <div class="pp-meta">Prepared <span id="ppDate"></span><br>Planning estimate only</div>
+  </div>
+  <div class="pp-grid">
+    <div class="pp-card">
+      <h2>1 · Measurements &amp; layout</h2>
+      <table class="pp-table" id="ppMeasures"></table>
+    </div>
+    <div class="pp-card pp-diagram">
+      <h2>2 · Blueprint (plan view)</h2>
+      <div id="ppDiagram"></div>
+      <div class="pp-legend"><span><i style="background:#F6E3C5"></i>Sloped ramp run</span><span><i style="background:#CFE6E2"></i>Level landing</span><span><i style="background:#E8CDBB"></i>House / porch wall</span><span><i style="background:#C25934"></i>Handrail</span></div>
+    </div>
+  </div>
+  <div class="pp-grid">
+    <div class="pp-card">
+      <h2>3 · Cost-planning checklist</h2>
+      <table class="pp-table" id="ppCosts"></table>
+      <ul class="pp-checks">
+        <li><span class="box"></span>Asked about the free NM Ramp Project and (for veterans) VA grants before paying</li>
+        <li><span class="box"></span>Got at least 2–3 written, itemized estimates for the same layout</li>
+        <li><span class="box"></span>Estimate lists labor, materials, landings, handrails, permits and inspections</li>
+        <li><span class="box"></span>Contractor's NM license number is listed; checked on the NM license lookup</li>
+        <li><span class="box"></span>Confirmed who pulls the permit (city or county)</li>
+        <li><span class="box"></span>Start date, timeline, payment schedule and warranty in writing</li>
+      </ul>
+    </div>
+    <div class="pp-card">
+      <h2>4 · Free &amp; grant resources to check first</h2>
+      <ul class="pp-res">
+        <li><b>New Mexico Ramp Project</b> — volunteer nonprofit that builds free wooden ramps for qualifying older adults and people with mobility challenges. nmramp.org</li>
+        <li><b>VA HISA benefit</b> — may pay for medically necessary home changes such as permanent entrance ramps for eligible veterans.</li>
+        <li><b>VA SAH / SHA grants</b> — housing adaptation grants for eligible veterans with certain service-connected disabilities.</li>
+        <li><b>City of Las Cruces Home Rehabilitation</b> — includes mobile home ramp help for qualifying low- and moderate-income residents.</li>
+        <li><b>NM Aging &amp; Long-Term Services Department</b> — aging and disability resource connections.</li>
+        <li><b>Permits:</b> City of Rio Rancho Building Division · City of Las Cruces permits · county building services.</li>
+      </ul>
+      <h2 style="margin-top:10px">5 · Notes for the site visit</h2>
+      <div class="pp-lines"><span></span><span></span></div>
+    </div>
+  </div>
+  <div class="pp-notice"><b>Planning Tool Notice:</b> Measurements, slope ratios, material estimates, and layout configurations generated by the NM Ramp &amp; Home Access Planner are preliminary planning estimates only. They do not constitute architectural design, structural engineering, local building code approval, or formal ADA/ANSI A117.1 accessibility compliance determinations. Final dimensions, landing clearances, footing depths, and municipal permits must be verified on-site by a licensed New Mexico contractor or design professional prior to construction.</div>
+  <div class="pp-foot">Built by ValueWorks Local · New Mexico · stevenamador229@gmail.com · stevenamador229-rgb.github.io/nm-ramp-planner · This sheet contains no personal contact information.</div>
+</section>
+
 </main>
 
 <footer class="site">
@@ -848,12 +954,231 @@ footer.site a{color:#9FEFC6}
   </div>
   <div class="wrap foot-legal">
     <div id="planning-notice"><h3>Planning Tool Notice</h3><p>Measurements, slope ratios, material estimates, and layout configurations generated by the NM Ramp &amp; Home Access Planner are preliminary planning estimates only. They do not constitute architectural design, structural engineering, local building code approval, or formal ADA/ANSI A117.1 accessibility compliance determinations. Final dimensions, landing clearances, footing depths, and municipal permits must be verified on-site by a licensed New Mexico contractor or design professional prior to construction.</p></div>
-    <div><h3>How Contractor Matching Works</h3><p>Contractors listed in our directory are independent businesses compiled from publicly available New Mexico Construction Industries Division (NM CID) records and public business listings. Unless explicitly marked as an &ldquo;Active Verified Partner,&rdquo; listed contractors have not endorsed this tool and are not affiliated with ValueWorks. When you submit an inquiry, we share your project summary only with the contractor(s) you select or request to be matched with. We may receive a referral or marketing fee from participating partner contractors at no additional cost to you.</p></div>
+    <div><h3>How Contractor Matching Works</h3><p>Contractors listed in our directory are independent businesses compiled from publicly available New Mexico Construction Industries Division (NM CID) records and public business listings. Unless explicitly marked as an &ldquo;Active Verified Partner,&rdquo; listed contractors have not endorsed this tool and are not affiliated with ValueWorks Local. When you submit an inquiry, we share your project summary only with the contractor(s) you select or request to be matched with. ValueWorks Local may receive a referral or marketing fee from participating partner contractors.</p></div>
     <div id="privacy"><h3>Your Privacy</h3><p>We collect only the contact details and project dimensions you voluntarily submit to generate your ramp estimate and connect you with local builders. We never sell your personal information to bulk lead aggregators or third-party data brokers. You may request deletion of your inquiry data at any time by contacting <a href="mailto:stevenamador229@gmail.com">stevenamador229&#64;gmail.com</a>. In this preview, the inquiry form does not send your details anywhere; it only prepares a brief on your own device.</p></div>
   </div>
-  <div class="wrap foot-credit"><span class="vw-mark" aria-hidden="true">VW</span><span>Built by <b>ValueWorks</b> · New Mexico</span></div>
+  <div class="wrap foot-credit"><span class="vw-mark" aria-hidden="true">VW</span><span>Built by <b>ValueWorks Local</b> · New Mexico</span><span class="vw-sep" aria-hidden="true">|</span><a href="mailto:stevenamador229@gmail.com" style="color:#C9D6E3">stevenamador229&#64;gmail.com</a></div>
 </footer>
 
+<script>
+/*!
+ * ValueWorks Local Core — reusable helpers for ValueWorks Local planning tools
+ * (NM Ramp & Home Access Planner, Las Cruces Septic Guide, future local utilities).
+ * No dependencies. No network calls unless VW_FORM_ENDPOINT is configured.
+ * Privacy rule: personal information (name, phone, email, ZIP, address) is never
+ * written to URLs, query strings, analytics, or stored submission logs.
+ * Works when inlined into a page or loaded with <script src>, including file://.
+ */
+(function (root) {
+  "use strict";
+
+  var CONSENT_VERSION = "v1.0";
+
+  /* ---------- small storage wrapper (never throws) ---------- */
+  function memStore() { var m = {}; return { getItem: function (k) { return k in m ? m[k] : null; }, setItem: function (k, v) { m[k] = String(v); }, removeItem: function (k) { delete m[k]; } }; }
+  function safeStorage(kind) {
+    try { var s = root[kind]; var k = "__vw_t"; s.setItem(k, "1"); s.removeItem(k); return s; } catch (e) { return memStore(); }
+  }
+
+  /* ---------- non-PII attribution ---------- */
+  var ATTR_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "ref_id"];
+  // Values that look like personal info are dropped, so attribution stays non-PII.
+  function looksLikePII(v) {
+    v = String(v || "");
+    if (/@/.test(v)) return true;                       // email
+    if (/\d{7,}/.test(v.replace(/[\s().\-]/g, ""))) return true; // phone-like digit runs
+    return false;
+  }
+  function cleanAttr(v) {
+    var raw = String(v || "");
+    if (looksLikePII(raw)) return "";
+    var c = raw.replace(/[^\w.\-:+ ]/g, "").trim().slice(0, 80);
+    return looksLikePII(c) ? "" : c;
+  }
+  function captureAttribution(toolKey, search) {
+    var store = safeStorage("sessionStorage");
+    var key = "vwlocal.attr." + (toolKey || "default");
+    var saved = {};
+    try { saved = JSON.parse(store.getItem(key) || "{}") || {}; } catch (e) { saved = {}; }
+    var params = new URLSearchParams(search != null ? search : (root.location ? root.location.search : ""));
+    var found = false;
+    ATTR_KEYS.forEach(function (k) {
+      if (params.has(k)) { var v = cleanAttr(params.get(k)); if (v) { saved[k] = v; found = true; } }
+    });
+    if (found) { saved.landing = new Date().toISOString(); try { store.setItem(key, JSON.stringify(saved)); } catch (e) {} }
+    return saved;
+  }
+  function attributionLines(attr) {
+    attr = attr || {};
+    var keys = ATTR_KEYS.filter(function (k) { return attr[k]; });
+    if (!keys.length) return ["Attribution: direct / no tracking tag on link"];
+    return ["Attribution (non-personal tracking tag from the link you arrived on):"].concat(keys.map(function (k) { return "- " + k + ": " + attr[k]; }));
+  }
+
+  /* ---------- timestamps ---------- */
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function timestamps(d) {
+    d = d || new Date();
+    var iso = d.toISOString();
+    var mt;
+    try {
+      mt = new Intl.DateTimeFormat("en-US", { timeZone: "America/Denver", year: "numeric", month: "short", day: "numeric", hour: "numeric", minute: "2-digit", second: "2-digit", timeZoneName: "short" }).format(d);
+    } catch (e) { mt = d.toString(); }
+    return { iso: iso, mountain: mt + (/(MST|MDT)/.test(mt) ? "" : " (Mountain Time)") };
+  }
+
+  /* ---------- consent receipts ---------- */
+  function receiptId(prefix, d) {
+    d = d || new Date();
+    var stamp = d.getUTCFullYear() + pad(d.getUTCMonth() + 1) + pad(d.getUTCDate());
+    var rnd = "";
+    try { var a = new Uint8Array(4); root.crypto.getRandomValues(a); for (var i = 0; i < a.length; i++) rnd += a[i].toString(16).toUpperCase().padStart(2, "0"); }
+    catch (e) { rnd = Math.random().toString(16).slice(2, 10).toUpperCase(); }
+    return (prefix || "VWL") + "-" + stamp + "-" + rnd;
+  }
+  /**
+   * buildConsentReceipt({ prefix, consentText, recipients:[...], recipientsNote, projectSummary, attribution, tool })
+   * recipients must only list contractors that signed a written agreement. Pass [] when none have.
+   */
+  function buildConsentReceipt(o) {
+    o = o || {};
+    var now = new Date();
+    var ts = timestamps(now);
+    var recips = (o.recipients || []).filter(Boolean);
+    var r = {
+      receiptId: receiptId(o.prefix, now),
+      consentVersion: o.consentVersion || CONSENT_VERSION,
+      timestampISO: ts.iso,
+      timestampMountain: ts.mountain,
+      consentText: o.consentText || "",
+      authorizedRecipients: recips,
+      recipientsNote: o.recipientsNote || (recips.length ? "" : "No contractor has signed a partnership agreement yet, so no contractor is an authorized recipient. Nothing was shared. You choose which installer, if any, receives your brief."),
+      projectSummary: o.projectSummary || "",
+      tool: o.tool || "",
+      attribution: o.attribution || {}
+    };
+    r.text = receiptText(r);
+    return r;
+  }
+  function receiptText(r) {
+    var lines = [
+      "VALUEWORKS LOCAL — CONSENT RECEIPT",
+      "Receipt ID: " + r.receiptId,
+      "Consent version: " + r.consentVersion,
+      "Timestamp (ISO-8601, UTC): " + r.timestampISO,
+      "Timestamp (Mountain Time): " + r.timestampMountain,
+      r.tool ? "Tool: " + r.tool : null,
+      r.projectSummary ? "Project summary (no contact details): " + r.projectSummary : null,
+      "",
+      "Consent wording accepted:",
+      "\"" + r.consentText + "\"",
+      "",
+      "Authorized recipient(s): " + (r.authorizedRecipients.length ? r.authorizedRecipients.join("; ") : "None — no signed partner contractor yet"),
+      r.recipientsNote ? "Note: " + r.recipientsNote : null,
+      ""
+    ].filter(function (l) { return l !== null; });
+    return lines.concat(attributionLines(r.attribution)).concat(["", "Keep this receipt for your records. To request deletion of inquiry data, contact stevenamador229@gmail.com."]).join("\n");
+  }
+
+  /* ---------- spam + duplicate guard ---------- */
+  function hash(str) { // non-cryptographic fingerprint; raw values are not stored
+    var h1 = 0x811c9dc5, h2 = 0x01000193;
+    str = String(str);
+    for (var i = 0; i < str.length; i++) { h1 ^= str.charCodeAt(i); h1 = Math.imul(h1, 0x01000193) >>> 0; h2 = Math.imul(h2 ^ str.charCodeAt(i), 0x5bd1e995) >>> 0; }
+    return ("0000000" + h1.toString(16)).slice(-8) + ("0000000" + h2.toString(16)).slice(-8);
+  }
+  /**
+   * createGuard({ toolKey, minDwellMs, repeatWindowMs })
+   */
+  function createGuard(o) {
+    o = o || {};
+    var toolKey = o.toolKey || "default";
+    var minDwell = o.minDwellMs == null ? 4000 : o.minDwellMs;
+    var repeatWindow = o.repeatWindowMs == null ? 7 * 24 * 3600 * 1000 : o.repeatWindowMs;
+    var loadedAt = Date.now();
+    var firstInteraction = 0;
+    var sess = safeStorage("sessionStorage"), loc = safeStorage("localStorage");
+    var sKey = "vwlocal.submitted.session." + toolKey, lKey = "vwlocal.submitted.recent." + toolKey;
+    function read(store, key) { try { return JSON.parse(store.getItem(key) || "{}") || {}; } catch (e) { return {}; } }
+    return {
+      markInteraction: function () { if (!firstInteraction) firstInteraction = Date.now(); },
+      fingerprint: function (parts) { return hash((parts || []).map(function (p) { return String(p == null ? "" : p).trim().toLowerCase(); }).join("|")); },
+      checkSpam: function (honeypotValue) {
+        if (String(honeypotValue || "").trim()) return { ok: false, reason: "spam", message: "We couldn't process this inquiry because an anti-spam check failed. If you are a person, reload the page and try again, or copy your Project Spec Sheet and contact an installer directly." };
+        var elapsed = Date.now() - Math.max(loadedAt, firstInteraction || loadedAt);
+        if (elapsed < minDwell) return { ok: false, reason: "too_fast", message: "That was submitted very quickly. Please review your entries and press the button again in a few seconds." };
+        return { ok: true };
+      },
+      checkDuplicate: function (fp) {
+        var s = read(sess, sKey);
+        if (s[fp]) return { duplicate: true, scope: "session", receiptId: s[fp].receiptId, message: "Duplicate detected: you already created an inquiry for this same project and ZIP in this browser session (receipt " + s[fp].receiptId + "). To prevent an accidental repeat referral, a second brief was not created. Your earlier brief and consent receipt are still shown below." };
+        var l = read(loc, lKey), rec = l[fp];
+        if (rec && Date.now() - rec.t < repeatWindow) return { duplicate: true, scope: "recent", receiptId: rec.receiptId, message: "Possible repeat referral: an inquiry for this same project and ZIP was already created in this browser on " + new Date(rec.t).toLocaleString("en-US") + " (receipt " + rec.receiptId + "). A second brief was not created, so the same project is not referred twice by accident. If you meant to update your details, change the project or contact ValueWorks Local at stevenamador229@gmail.com." };
+        return { duplicate: false };
+      },
+      record: function (fp, receiptId) {
+        var s = read(sess, sKey); s[fp] = { receiptId: receiptId, t: Date.now() }; try { sess.setItem(sKey, JSON.stringify(s)); } catch (e) {}
+        var l = read(loc, lKey); var now = Date.now();
+        Object.keys(l).forEach(function (k) { if (now - l[k].t > repeatWindow) delete l[k]; });
+        l[fp] = { receiptId: receiptId, t: now }; try { loc.setItem(lKey, JSON.stringify(l)); } catch (e) {}
+      }
+    };
+  }
+
+  /* ---------- submission hook (static site by default) ---------- */
+  /**
+   * submitInquiry({ endpoint, payload })
+   * endpoint "" (default) => local-brief mode: nothing is transmitted.
+   * endpoint set => POSTs JSON to a private form processor over HTTPS. Never uses URL query strings.
+   */
+  function submitInquiry(o) {
+    o = o || {};
+    var endpoint = String(o.endpoint || "").trim();
+    if (!endpoint) return Promise.resolve({ ok: true, mode: "local", message: "Your Project Inquiry Brief and Consent Receipt are ready below. The private form service is not connected yet, so nothing was sent anywhere. Copy or email the brief to the installer you choose." });
+    if (!/^https:\/\//.test(endpoint)) return Promise.resolve({ ok: false, mode: "config", message: "The inquiry service is misconfigured (it must use a secure https:// address). Nothing was sent. Please copy your brief instead." });
+    return fetch(endpoint, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(o.payload || {}) })
+      .then(function (res) { return res.ok ? { ok: true, mode: "remote", message: "Your inquiry was submitted securely. Keep your Consent Receipt for your records." } : { ok: false, mode: "remote", message: "Your inquiry could not be submitted (service responded " + res.status + "). Nothing was confirmed as delivered. Please copy your brief and try again later." }; })
+      .catch(function () { return { ok: false, mode: "remote", message: "Your inquiry could not be submitted because of a connection problem. Please copy your brief and try again later." }; });
+  }
+
+  /* ---------- printable Project Passport ---------- */
+  function printPassport(beforePrint) {
+    var body = root.document.body;
+    if (typeof beforePrint === "function") beforePrint();
+    body.classList.add("print-passport");
+    var cleanup = function () { body.classList.remove("print-passport"); root.removeEventListener("afterprint", cleanup); };
+    root.addEventListener("afterprint", cleanup);
+    root.print();
+    setTimeout(cleanup, 1500);
+  }
+  function printReceipt() {
+    var body = root.document.body;
+    body.classList.add("print-receipt");
+    var cleanup = function () { body.classList.remove("print-receipt"); root.removeEventListener("afterprint", cleanup); };
+    root.addEventListener("afterprint", cleanup);
+    root.print();
+    setTimeout(cleanup, 1500);
+  }
+
+  root.VWLocalCore = {
+    version: "1.0.0",
+    CONSENT_VERSION: CONSENT_VERSION,
+    ATTR_KEYS: ATTR_KEYS,
+    cleanAttr: cleanAttr,
+    looksLikePII: looksLikePII,
+    captureAttribution: captureAttribution,
+    attributionLines: attributionLines,
+    timestamps: timestamps,
+    buildConsentReceipt: buildConsentReceipt,
+    receiptText: receiptText,
+    createGuard: createGuard,
+    submitInquiry: submitInquiry,
+    printPassport: printPassport,
+    printReceipt: printReceipt,
+    hash: hash
+  };
+})(typeof window !== "undefined" ? window : this);
+</script>
 <script>
 "use strict";
 /* =====================================================================
@@ -1413,34 +1738,33 @@ function updateEmailLinks() {
   if ($("#emailBrief") && !$("#briefWrap").hidden) $("#emailBrief").href = "mailto:?subject=" + encodeURIComponent("Ramp project inquiry — " + CITY[state.city].name + ", NM") + "&body=" + encodeURIComponent($("#briefText").textContent);
 }
 
-/* ---------- Attribution: UTM + ref_id (kept in this browser tab only) ---------- */
-const ATTR_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "ref_id"];
-function cleanAttr(v) { return String(v || "").replace(/[^\w.\-:+ ]/g, "").trim().slice(0, 80); }
-const ATTRIBUTION = (() => {
-  let saved = {};
-  try { saved = JSON.parse(sessionStorage.getItem("nmramp.attr") || "{}") || {}; } catch (e) { saved = {}; }
-  const params = new URLSearchParams(window.location.search);
-  let found = false;
-  ATTR_KEYS.forEach(k => { if (params.has(k)) { const v = cleanAttr(params.get(k)); if (v) { saved[k] = v; found = true; } } });
-  if (found) { saved.landing = new Date().toISOString(); try { sessionStorage.setItem("nmramp.attr", JSON.stringify(saved)); } catch (e) {} }
-  return saved;
-})();
-function attributionLines() {
-  const keys = ATTR_KEYS.filter(k => ATTRIBUTION[k]);
-  if (!keys.length) return ["Attribution: direct / no tracking tag on link"];
-  return ["Attribution (tracking tag from the link you arrived on):"].concat(keys.map(k => "- " + k + ": " + ATTRIBUTION[k]));
-}
+/* ---------- Attribution: UTM + ref_id (non-PII only, via ValueWorks Local Core) ---------- */
+const ATTRIBUTION = VWLocalCore.captureAttribution("nm-ramp");
+function attributionLines() { return VWLocalCore.attributionLines(ATTRIBUTION); }
+const VW_FORM_ENDPOINT = ""; /* Future free private form processor (https:// POST). Empty = local-brief mode: nothing is transmitted. */
+const inquiryGuard = VWLocalCore.createGuard({ toolKey: "nm-ramp", minDwellMs: 2500 });
+["focusin", "input", "change"].forEach(ev => $("#quoteForm").addEventListener(ev, () => inquiryGuard.markInteraction(), true));
+const CONSENT_TEXT = "I agree to share my ramp project estimate and contact details with up to 1–3 independent local accessibility contractors serving my ZIP code so they can contact me by phone, text, or email regarding a site evaluation and quote. I understand that submitting this form does not obligate me to hire any contractor.";
+let lastReceipt = null, lastBriefFp = null;
 
 /* ---------- Contractor inquiry form (5 fields + mandatory consent) ---------- */
 function prefValue() { const r = document.querySelector('input[name="qPref"]:checked'); return r ? r.value : ""; }
 $$('input[name="qPref"]').forEach(r => r.addEventListener("change", () => { $("#inqEmailWrap").hidden = prefValue() !== "Email"; }));
 $("#qConsent").addEventListener("change", () => {
-  if (!$("#qConsent").checked) { $("#briefWrap").hidden = true; $("#quoteStatus").textContent = "Consent unchecked. The inquiry brief is hidden until you agree again."; }
+  if (!$("#qConsent").checked) { $("#briefWrap").hidden = true; $("#receiptWrap").hidden = true; setQuoteStatus("Consent unchecked. The inquiry brief and consent receipt are hidden until you agree again.", "warn"); }
   else $("#consentBox").classList.remove("invalid");
 });
-$("#quoteForm").addEventListener("submit", e => {
+function setQuoteStatus(msg, kind) { const el = $("#quoteStatus"); el.textContent = msg; el.className = "status msg" + (kind ? " " + kind : ""); }
+function showReceipt(r) {
+  lastReceipt = r;
+  $("#receiptText").textContent = r.text;
+  $("#receiptWrap").hidden = false;
+}
+$("#quoteForm").addEventListener("submit", async e => {
   e.preventDefault();
   const name = $("#qName").value.trim(), phone = $("#qPhone").value.trim(), email = $("#qEmail").value.trim(), zip = $("#qZip").value.trim(), tl = $("#qTimeline").value, pref = prefValue();
+  const spam = inquiryGuard.checkSpam($("#qWebsite").value);
+  if (!spam.ok) { $("#briefWrap").hidden = true; setQuoteStatus(spam.message, "err"); return; }
   let ok = true;
   const setErr = (id, input, msg) => { $(id).textContent = msg; if (input) input.setAttribute("aria-invalid", msg ? "true" : "false"); if (msg) ok = false; };
   setErr("#errZip", $("#qZip"), /^\d{5}$/.test(zip) ? "" : "Please enter your 5-digit ZIP code (e.g., 87124).");
@@ -1455,21 +1779,65 @@ $("#quoteForm").addEventListener("submit", e => {
   const consent = $("#qConsent").checked;
   setErr("#errConsent", null, consent ? "" : "Please check the consent box to create your inquiry brief.");
   $("#consentBox").classList.toggle("invalid", !consent);
-  if (!ok) { $("#briefWrap").hidden = true; $("#quoteStatus").textContent = "Please fix the highlighted fields."; const firstBad = $('#quoteForm [aria-invalid="true"]') || (!consent ? $("#qConsent") : null); if (firstBad) firstBad.focus(); return; }
-  const brief = ["NM RAMP PROJECT INQUIRY BRIEF (planning estimate)", "Project summary: " + inquirySummary(), "ZIP code: " + zip, "Target timeline: " + tl, "Name: " + name, "Phone: " + phone, email ? "Email: " + email : null, "Preferred contact: " + pref, "Consent to share with up to 1–3 independent local accessibility contractors: Yes (checked by homeowner)", "Created: " + new Date().toLocaleString("en-US"), ""].filter(l => l !== null)
+  if (!ok) { $("#briefWrap").hidden = true; setQuoteStatus("Not submitted: please fix the highlighted fields" + (!consent ? " and check the consent box" : "") + ".", "err"); const firstBad = $('#quoteForm [aria-invalid="true"]') || (!consent ? $("#qConsent") : null); if (firstBad) firstBad.focus(); return; }
+  // Duplicate / accidental repeat-referral guard. Fingerprint is a one-way hash of project + ZIP + recipient scope; raw values are not stored.
+  const fp = inquiryGuard.fingerprint([inquirySummary(), zip, "recipient:unassigned"]);
+  const dup = inquiryGuard.checkDuplicate(fp);
+  if (dup.duplicate) { setQuoteStatus(dup.message, "warn"); if (lastBriefFp === fp) { $("#briefWrap").hidden = false; $("#receiptWrap").hidden = false; } return; }
+  const receipt = VWLocalCore.buildConsentReceipt({
+    prefix: "VWL-RAMP", consentText: CONSENT_TEXT, recipients: [],
+    recipientsNote: "No contractor has signed a partnership agreement with ValueWorks Local yet, so no contractor is an authorized recipient. Nothing was shared automatically. You choose which installer, if any, receives this brief.",
+    projectSummary: inquirySummary(), tool: "NM Ramp & Home Access Planner (ValueWorks Local)", attribution: ATTRIBUTION
+  });
+  const brief = ["NM RAMP PROJECT INQUIRY BRIEF (planning estimate)", "Receipt ID: " + receipt.receiptId, "Project summary: " + inquirySummary(), "ZIP code: " + zip, "Target timeline: " + tl, "Name: " + name, "Phone: " + phone, email ? "Email: " + email : null, "Preferred contact: " + pref, "Consent to share with up to 1–3 independent local accessibility contractors: Yes (checked by homeowner, consent " + receipt.consentVersion + ")", "Created: " + receipt.timestampISO + " / " + receipt.timestampMountain, ""].filter(l => l !== null)
     .concat(attributionLines()).concat(["", specText(), "", "Planning Tool Notice: Figures above are preliminary planning estimates only, not architectural design, structural engineering, code approval, or ADA/ANSI A117.1 determinations. Final dimensions, clearances, footings and permits must be verified on-site by a licensed NM contractor or design professional."]).join("\n");
+  setQuoteStatus("Checking your inquiry…", "");
+  const result = await VWLocalCore.submitInquiry({ endpoint: VW_FORM_ENDPOINT, payload: VW_FORM_ENDPOINT ? { receiptId: receipt.receiptId, consentVersion: receipt.consentVersion, timestamp: receipt.timestampISO, summary: inquirySummary(), zip, timeline: tl, name, phone, email, preferredContact: pref, consent: true, attribution: ATTRIBUTION } : {} });
   $("#briefText").textContent = brief;
   $("#briefWrap").hidden = false;
+  showReceipt(receipt);
   updateEmailLinks();
-  $("#quoteStatus").textContent = "Project Inquiry Brief ready. Nothing was sent. Copy it or email it to the installer you choose.";
+  if (result.ok) { inquiryGuard.record(fp, receipt.receiptId); lastBriefFp = fp; }
+  setQuoteStatus(result.message, result.ok ? "ok" : "err");
 });
 function exportAllowed() {
   if ($("#qConsent").checked && !$("#briefWrap").hidden) return true;
-  $("#quoteStatus").textContent = "Please check the consent box and create your inquiry brief first.";
+  setQuoteStatus("Please check the consent box and create your inquiry brief first.", "err");
   return false;
 }
 $("#copyBrief").addEventListener("click", () => { if (exportAllowed()) copyText($("#briefText").textContent, $("#quoteStatus"), "Inquiry brief copied."); });
 $("#emailBrief").addEventListener("click", e => { if (!exportAllowed()) e.preventDefault(); });
+$("#copyReceipt").addEventListener("click", () => { if (exportAllowed() && lastReceipt) copyText($("#receiptText").textContent, $("#quoteStatus"), "Consent receipt copied."); });
+$("#printReceipt").addEventListener("click", () => { if (exportAllowed() && lastReceipt) VWLocalCore.printReceipt(); });
+
+/* ---------- Project Passport (print only, no personal info) ---------- */
+function buildPassport() {
+  const c = lastCalc || compute(state.rise, state.slope, state.layout);
+  const lenFt = c.runIn / 12;
+  const rows = [
+    ["Location", CITY[state.city].name + ", NM (" + CITY[state.city].county + ")"],
+    ["Total vertical rise", state.rise + " in"],
+    ["Slope", "1:" + c.ratio + " (" + (100 / c.ratio).toFixed(1) + "% grade" + (c.ratio === 12 ? ", ADA recommended" : "") + ")"],
+    ["Total sloped ramp run", fmtFtIn(c.runIn) + " (" + lenFt.toFixed(1) + " ft)"],
+    ["Layout", layoutName(c.chosen) + (state.layout === "auto" ? " (auto-recommended)" : "")],
+    ["Ramp sections (runs)", String(c.nRuns)],
+    ["Intermediate 60\u2033 \u00d7 60\u2033 rest landings", String(c.restLandings)],
+    ["Top door landing & bottom approach", "60\u2033 \u00d7 60\u2033 level landings"],
+    ["Approx. footprint", fmtFtIn(c.drawnL || c.footL) + " wide \u00d7 " + fmtFtIn(c.drawnW || c.footW) + " deep"],
+    ["Handrails", c.railsRequired ? "Both sides, approx. " + c.railLfEach.toFixed(1) + " linear ft each" : "Not required by ADA (rise 6 in or less)"],
+    ["Edge protection", "2 in minimum curbs or equivalent on open sides"]
+  ];
+  $("#ppMeasures").innerHTML = rows.map(r => "<tr><th scope=\"row\">" + esc(r[0]) + "</th><td>" + esc(r[1]) + "</td></tr>").join("");
+  const shortMat = { wood: "Wood", aluminum: "Aluminum", concrete: "Concrete" };
+  $("#ppCosts").innerHTML = MATERIALS.map(m => "<tr><th scope=\"row\">" + esc(shortMat[m.id] || m.name) + " (planning range)</th><td>" + money(m.low * lenFt) + " \u2013 " + money(m.high * lenFt) + "</td></tr>").join("") + "<tr><th scope=\"row\">Local published benchmark</th><td>" + esc(CITY[state.city].bench) + "</td></tr>";
+  const svg = $("#diagram").cloneNode(true);
+  svg.removeAttribute("id"); svg.querySelectorAll("[id]").forEach(n => n.removeAttribute("id"));
+  svg.setAttribute("aria-label", "Ramp blueprint diagram");
+  $("#ppDiagram").innerHTML = ""; $("#ppDiagram").appendChild(svg);
+  $("#ppDate").textContent = new Date().toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" });
+}
+["#passportHero", "#passportResults", "#passportSpec"].forEach(sel => { const b = $(sel); if (b) b.addEventListener("click", () => VWLocalCore.printPassport(buildPassport)); });
+
 
 /* ---------- Gear ---------- */
 const ICONS = {
